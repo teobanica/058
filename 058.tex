@@ -1,0 +1,1949 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introdefn}{Definition}
+\renewcommand{\theintrodefn}{\Alph{introdefn}}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Quantum isometries of noncommutative tori and complex spheres}
+\author{Astra and Teo}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We introduce purely complex tori and spheres by equations on their coordinates. The tori are exactly the diagonal tori of purely complex easy quantum groups. We classify the spheres and compute their affine unitary quantum isometry groups. The resulting correspondence is one-to-one and gives all purely complex easy families except the classical monomial group, recovered by marking the torus inside the classical sphere. For the pairing spheres we recover both series of Mang and Weber, also for the first column spaces. For the spheres with normal coordinates we obtain central squared radii or integer diamonds. Over a given torus we have at most $2$ spheres, except over the free torus where we have continuum many. We compute as well the quantum isometry groups of the tori of the pairing families and of the balanced lifts of uniform reflection groups.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+The usual complex sphere has $2$ natural groups of symmetries. If we keep track of the torus inside the sphere, we have
+\[
+  \frac1{\sqrt N}\mathbb T^N\subset S^{N-1}_{\mathbb C},
+  \qquad K_N=\mathbb T^N\rtimes S_N\subset U_N.
+\]
+Indeed the sphere has symmetry group $U_N$, and the symmetries preserving the torus are the monomial unitaries. We would like to understand what becomes of this picture upon liberation, following \cite{dual,bg}.
+
+The starting point is the classification of the purely complex easy quantum groups in \cite{pure}. Purity there is a condition on the classical rank and on the partial isometries among the coefficients of the fundamental representation. In particular these partial isometries are normal, and taking powers creates no new commutations with their support projections.
+
+There are $3$ parts to the answer in \cite{pure}. We have the unitary groups of Mang and Weber \cite{mw1,mw}, the reflection groups with central supports coming from the work of Maa\ss en \cite{maa}, and the reflection groups indexed by words of nonzero integers. What are the tori and the spheres corresponding to this list? Can we recognize them by looking just at the coordinates, and recover the quantum groups as their quantum isometry groups?
+
+We use families in all dimensions, as in \cite{pure}. Our isometries are affine and unitary, given by $x_i\to\sum_j u_{ij}\otimes x_j$ with $u,\bar u$ unitary. We write $G^+(S)$ for the largest quantum group acting in this way on a sphere $S$. Its standard torus $T(S)$ is obtained by making the coordinates $1/\sqrt N$ times unitaries.
+
+\begin{introdefn}
+A family of group duals $T_N=\widehat{\Gamma}_N$ with marked generators $g_1,\ldots,g_N$ is called a purely complex torus if the phases of the generators can be changed independently, and every map between finite index sets gives a morphism of the corresponding groups by relabeling the generators.
+\end{introdefn}
+
+Thus the first condition says that all classical phases occur, and the second allows us in particular to identify indices. We use $F_N$ for the free groups and $F_\infty$ for their union.
+
+For the spheres there is an important distinction. On the free complex sphere even the absolute squares $x_i^*x_i$ and $x_ix_i^*$ can differ. On a sphere with normal coordinates we have just one squared radius $t_i=x_i x_i^*$ for each coordinate. We propose the following definition, using equations common to all dimensions.
+
+\begin{introdefn}
+A family of spheres $S^{N-1}_{\mathbb C}\subset S\subset S^{N-1}_{\mathbb C,+}$ is called purely complex if it has one of the following presentations.
+\begin{enumerate}
+\item The contractions $\sum_J\delta_\pi(J)x_J^\eta=1$ of a category of pairings $\pi$ matching opposite signs in $\eta$, with equal indices along each string.
+\item Normality $x_i^*x_i=x_ix_i^*=t_i$, together with homogeneous lifts $x_I=x_J$ of phase relations $g_I=g_J$ and commutations along paths
+\[
+ [t_c,Zt_bZ^*]=0,\qquad Z=x_{i_1}^{m_1}\ldots x_{i_r}^{m_r}.
+\]
+Either collection of further relations can be empty.
+\end{enumerate}
+A phase relation is lifted in all its equal-content forms, allowing arbitrary relabelings. A path relation is required on every consecutive part of the path, including the empty parts.
+\end{introdefn}
+
+Equal content means that the total multiplicity of each index, ignoring signs, is the same on both sides. Negative powers denote powers of adjoints. These are conditions on the spaces themselves. The quantum isometry group does not enter either definition.
+
+\begin{introthm}
+The purely complex tori are exactly the diagonal tori of the purely complex easy quantum groups. They are parametrized by the normal subgroups $M\lhd F_\infty$ contained in $F_\infty'$ and invariant under relabeling, by the formula
+\[
+ T_N=\widehat{F_N/(M\cap F_N)}.
+\]
+The canonical reflection group with central supports over such a torus is $T_N\rtimes S_N$.
+\end{introthm}
+
+We now describe the answer for the pairings. Their contractions are the single-column case of the affine homogeneous space construction in \cite{affine}. Jung and Weber \cite{jw} ask how many columns are needed to recover an easy quantum group as a quantum symmetry group. For any category of pairings matching opposite signs, one column suffices when we impose all its relations. This includes the known half-liberated examples.
+
+\begin{introthm}
+For any category $\mathcal C$ of pairings matching opposite signs, let $S_{\mathcal C}$ be the sphere given by its contractions and $G_\mathcal C$ the corresponding unitary easy quantum group. In every dimension we have
+\[
+ G^+(S_{\mathcal C})=G_\mathcal C,\qquad
+ T(S_{\mathcal C})=T_{diag}(G_\mathcal C).
+\]
+The first equality holds also for the first column space of $G_\mathcal C$.
+\end{introthm}
+
+For a purely complex torus $T_\Gamma$ the sphere $S_\Gamma$ obtained by varying the radii centrally is the smallest of our spheres over that torus. Its quantum isometry group is $\widehat{\Gamma}\rtimes S_N$ except for the classical sphere. The computation on the torus itself is more delicate, as was already the case for the cubes in \cite{cubes}.
+
+Given a reflection group $\mathbb Z_2^{*N}\to\Delta\to\mathbb Z_2^N$ with generators $s_i$, consider the balanced lift $\Gamma=\langle(e_i,s_i)\rangle\subset\mathbb Z^N\times\Delta$ from the smallest purely complex extension in \cite{pure}. Call $\Delta$ uniform if all relabelings act on it.
+
+\begin{introthm}
+For the balanced lift of a uniform reflection group, with $N\geq2$, we have $G^+(T_\Gamma)=\widehat{\Gamma}\rtimes S_N$, except for the universal half-commutative group $\Delta=\mathbb Z_2^{\circ N}$ on involutions satisfying $s_i s_j s_k=s_k s_j s_i$. In this case
+\[
+ C(G^+(T_\Gamma))=C(S_N\times S_N)\rtimes\Gamma,
+\]
+with each generator exchanging the $2$ factors. The fundamental matrix is $u_{ij}=p_{ij}v_i$, where $p$ is the first permutation matrix and $v_i$ implements $g_i$.
+\end{introthm}
+
+In particular this applies to all the reflection partners of \cite{crossing}. On the unitary side of that correspondence we obtain a different answer. Write $\widetilde K_N=G^+(\widehat{F}_N)$ for the group of the free torus, and $K_N^+$ for its quantum subgroup obtained by imposing normality of the entries.
+
+\begin{introthm}
+For either series of Mang and Weber, with quantum group $G$ and diagonal torus $T_\Lambda$, we have
+\[
+ G^+(T_\Lambda)=G\cap\widetilde K_N.
+\]
+For $G\ne U_N^+$ the further intersection with $K_N^+$ is $\widehat{\Lambda}\rtimes S_N$.
+\end{introthm}
+
+Finally, write $S_L$ for the sphere with normal coordinates and path relations for the words of $L$. Call $L$ admissible when it is stable under reversal with change of signs, deletion at either end and addition of neighbors, erasing a zero sum. Let $G(L)_N$ be the group inside $K_N^+$ given by the same relations on arbitrary matrix entries, with their supports in place of the squared radii.
+
+\begin{introthm}
+For every admissible $L$ we have
+\[
+ T(S_L)=\widehat{F}_N,\qquad G^+(S_L)=G(L)_N
+\]
+in every dimension. For $N\geq3$ the sphere determines the entire set $L$.
+\end{introthm}
+
+In particular, over the free torus we have the following inclusions, with continuum many possibilities in the middle,
+\[
+ S_{F_N}\ \subset\ S_L\ \subset\ S^{N-1}_{\mathbb C,+}.
+\]
+At the opposite extreme, over the classical torus we have just the classical sphere. Our classification result is as follows.
+
+\begin{introthm}
+Every purely complex sphere is a pairing sphere $S_{\mathcal C}$, a sphere $S_\Gamma$ with central radii, or an integer diamond sphere $S_L$. The only duplication among these families is the classical sphere. The assignment
+\[
+ S\to G^+(S)
+\]
+is a bijection onto the purely complex easy quantum groups other than $K_N$. The missing group is recovered by keeping the standard torus marked inside the classical sphere.
+\end{introthm}
+
+The choice between contractions and normal coordinates is part of our definition. What we prove in the normal case is that a single homogeneous lift forces central radii, and that the paths valid on a sphere form an admissible set. We then recover the parameters, determine the overlaps and identify the resulting isometry groups with the families of \cite{pure}.
+
+Thus the same classical configuration which gives $K_N\subset U_N$ accounts for the only exception in the correspondence. We also compute the real and projective spaces of the pairing spheres, and the real and constant-coordinate sections of the diamond spheres.
+
+The paper is organized as follows. In Sections 1--3 we introduce purely complex tori and spheres and study the normal coordinates. Sections 4--5 deal with the pairing spheres. In Sections 6--8 we compute the quantum isometries of the balanced lifts and of the tori of the unitary groups, and discuss the reflection partners. Sections 9--11 deal with the integer diamonds. In Section 12 we give the classification and discuss the remaining torus problem.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank Claude for a useful report on this paper.
+
+\section{Purely complex tori}
+
+Let $(G,u)$ be a compact matrix quantum group. The usual action of $U_N$ on the complex sphere extends to the free unitary group of Wang \cite{wang}, provided that we free the coordinates of the sphere as well. Indeed, the 2 unitarity conditions on $u,\bar u$ are precisely what we need in order to preserve the 2 sums
+\[
+ \sum_i x_i x_i^*=\sum_i x_i^*x_i=1.
+\]
+We work with the universal $C^*$-algebras, in the formalism of Woronowicz \cite{wor}. We recall the following convention.
+
+\begin{defn}
+The free complex sphere $S^{N-1}_{\mathbb C,+}$ is given by the above $2$ relations. For a closed subspace $S$ given by further $*$-polynomial relations, $G^+(S)$ is the largest compact quantum subgroup of $U_N^+$ for which
+\[
+ \alpha:C(S)\to C(G^+(S))\otimes C(S),\qquad
+ \alpha(x_i)=\sum_j u_{ij}\otimes x_j
+\]
+is a morphism of unital $C^*$-algebras.
+\end{defn}
+
+We recall briefly why the universal construction works. For each relation substitute $X_i=\sum_j u_{ij}\otimes x_j$, and expand on a basis of the finite dimensional space spanned by the monomials occurring in the second leg. Set all the coefficients equal to zero. The resulting quotient admits the comultiplication $\Delta(u_{ij})=\sum_k u_{ik}\otimes u_{kj}$, because composing 2 substitutions gives another substitution. The identity matrix is a solution, and the fundamental matrix and its conjugate are unitary. This gives a compact matrix quantum group, with the required universality.
+
+For a space given by a concrete coordinate algebra, in particular a first column inside $C(G)$, we use the universal completion of the $*$-algebra generated by the coordinates. In other words, we impose all the $*$-polynomial identities holding in the given algebra. An action on the concrete space preserves these identities. When the group obtained by the universal construction itself acts on the concrete space, it is therefore the largest one there as well.
+
+One can also ask for preservation of a word length filtration, as in the quantum isometry problems of Goswami \cite{go}, Bhowmick and Skalski \cite{bhs} and \cite{bs2}. For the standard symmetric generating set the first layer allows linear combinations of generators and inverses. The choice of the complex coordinates in Definition~1.1 makes the distinction already on the circle, where our group is $\mathbb T$.
+
+\begin{defn}
+We call a quotient $F_N\to\Gamma\to\mathbb Z^N$ symmetric if all the permutations of its generators $g_i$ act on $\Gamma$. We regard $T_\Gamma=\widehat{\Gamma}$ as a subspace of the free complex sphere by using the coordinates $x_i=g_i/\sqrt N$ in $C^*(\Gamma)$.
+\end{defn}
+
+For a subspace of the sphere we obtain its standard torus by imposing $x_i x_i^*=x_i^*x_i=1/N$. For a compact matrix quantum group its diagonal torus is obtained by imposing $u_{ij}=0$ for $i\ne j$. We will use the first terminology when the quotient is indeed a group algebra in the indicated generators.
+
+We are interested in tori which can be described by a single set of relations, with any number of coordinates. We keep the coordinates marked. Thus identifications of the tori, or inclusions between them, are always understood to preserve coordinates.
+
+\begin{defn}\label{puret}
+A family $T_N=\widehat{\Gamma}_N$ of group duals with marked generators $g_1,\ldots,g_N$ is called a purely complex torus when the following conditions hold.
+\begin{enumerate}
+\item Every choice $g_i\to z_i\in\mathbb T$ gives a character.
+\item For every map $f:\{1,\ldots,N\}\to\{1,\ldots,R\}$ the assignment $g_i\to g_{f(i)}$ gives a morphism $\Gamma_N\to\Gamma_R$.
+\end{enumerate}
+We use the coordinates $g_i/\sqrt N$ on the sphere.
+\end{defn}
+
+The first condition says exactly that the relations have zero exponent sum on each generator. Equivalently, $g_i\to z_i g_i$ gives an automorphism of the group algebra for every choice of phases. The second condition includes arbitrary identifications, and makes the maps associated to inclusions of index sets injective, by retraction. Throughout, a relabeling on an infinite alphabet can be taken to fix all but finitely many indices.
+
+Recall from \cite{pure} that a compact matrix quantum group is purely complex if $u$ is irreducible, its classical version has rank $N$, and the partial isometries among the coefficients of $u$ between arbitrary unit vectors are normal and satisfy
+\[
+ [a^m,bb^*]=0\ \Longrightarrow\ [a,bb^*]=0
+ \qquad(m\geq1).
+\]
+Here both $a,b$ are such partial isometries. For easy families this gives the pairing case, and the reflection case with period group $0$ or $\mathbb Z$. The period group records the powers of entries commuting with every support. We will use the classification in \cite{pure} in this form.
+
+We can now prove Theorem A from the introduction.
+
+\begin{thm}\label{tclass}
+The purely complex tori are precisely the diagonal tori of purely complex easy families. They are parametrized without repetitions by
+\[
+ M\lhd F_\infty,\qquad M\subset F_\infty',\qquad
+ T_N=\widehat{F_N/(M\cap F_N)}
+\]
+with $M$ invariant under relabeling. The unique purely complex easy reflection family with central supports and this torus is $T_N\rtimes S_N$.
+\end{thm}
+\begin{proof}
+Put $M_N=\ker(F_N\to\Gamma_N)$. Definition~\ref{puret} gives $M_N=M_R\cap F_N$ for $N\leq R$ by inclusion and retraction, so $M=\bigcup_N M_N$ has the required properties. Conversely the intersection formula gives both conditions, recovering $M$.
+
+On a diagonal matrix the fixed vector equation of a colored partition is precisely the list of relators obtained by labeling its blocks, with signs given by the colors. For the categories of \cite{pure} the blocks are balanced and the labels are arbitrary. Thus the diagonal tori satisfy Definition~\ref{puret}. Conversely the central support case of Maa\ss en \cite{maa}, in the form given in \cite{pure}, gives the family $T_N\rtimes S_N$ for each such $M$, with fundamental matrix $g_i\otimes p_{ij}$ for the permutation coordinates $p_{ij}$. The parameter is recovered from the diagonal torus as above, giving uniqueness.
+\end{proof}
+
+We will use the family condition for the classification, and keep track of the weaker hypotheses which suffice for an individual computation.
+
+The elementary observation for the torus is that the weight $e_a-e_b$ of $g_a g_b^{-1}$ determines the ordered pair $(a,b)$ for $a\ne b$. Denote by $p_{ij}=u_{ij}u_{ij}^*$ and $q_{ij}=u_{ij}^*u_{ij}$ the 2 positive matrices of absolute squares, entry by entry.
+
+\begin{prop}\label{torusrows}
+For any $F_N\to\Gamma\to\mathbb Z^N$, the entries of the fundamental representation of $G^+(T_\Gamma)$ are partial isometries, with $p,q$ magic. For $\Gamma=F_N$ these conditions on a biunitary give the full quantum isometry group.
+\end{prop}
+\begin{proof}
+The unitarity of $Y_i=\sum_j u_{ij}\otimes g_j$ gives, by reading the coefficients in $Y_iY_i^*$ and $Y_i^*Y_i$,
+\[
+ u_{ia}u_{ib}^*=u_{ia}^*u_{ib}=0\qquad(a\ne b).
+\]
+Here and below we can read coefficients by using the left regular representation, even though we are working with the full group algebra. Applying the antipode $S(u_{ij})=u_{ji}^*$ gives the column relations. We obtain
+\[
+ u_{ia}=u_{ia}\sum_b u_{ib}^*u_{ib}=u_{ia}u_{ia}^*u_{ia}.
+\]
+Thus $p,q$ are matrices of projections, with all row and column sums equal to $1$, as claimed. Conversely, these relations give the unitarity of each $Y_i$, which suffices for the free group.
+\end{proof}
+
+For comparison, \cite{ram} treats the free group with the generators and their inverses together. In the notation there the group acting on this layer is $H_{N0}^+$. With the generators placed first, followed by their inverses in the same order, the passage to the convention of Definition~1.1 is given by
+\[
+ \begin{pmatrix}u&v\\ \bar v&\bar u\end{pmatrix}
+ \quad\to\quad
+ \begin{pmatrix}u&0\\ 0&\bar u\end{pmatrix}.
+\]
+Indeed the vanishing of the off-diagonal blocks says that the spans of the generators and of their inverses are separately invariant. The remaining relations are precisely the unitarity of $u,\bar u$ and the partial isometry relations on the entries. Conversely any such $u$ gives a solution of the relations of $H_{N0}^+$ by the matrix on the right. Thus the group of the free torus in our convention is the subgroup preserving these $2$ spaces. Already on the circle, this amounts to keeping $g\to zg$, with $z\in\mathbb T$, and excluding $g\to zg^{-1}$. On the classical torus the same choice leads to the monomial unitaries. We include the computation below to make clear where this distinction enters.
+
+We use $K_N^+$ for the quantum subgroup with normal entries, as in \cite{pure,bv}. Thus $p=q$ on $K_N^+$. Products between different entries on the same row or column then vanish, with any choice of adjoints. To see the difference with the free torus, take a permutation matrix with entries in $C(S_N)$ and multiply it on the right by a single unitary free from $C(S_N)$. Its entries have in general different initial and final projections.
+
+\section{Purely complex spheres}
+
+We now pass from a torus to a sphere. On the torus a pair of successive opposite steps with the same label can be erased. On the sphere this can be done by summing over the label, or one can keep the label and obtain a squared radius. These $2$ operations lead to our definition.
+
+A signed word $I$ in the indices denotes a product $x_I$, with a negative sign indicating an adjoint. Its content $c(I)_i$ counts the occurrences of $i$, ignoring signs, and $d(I)_i$ counts them with signs. We write $[I]$ for the element read in the free group. Distinct signed words can give the same element there.
+
+\begin{defn}\label{tests}
+We use the following equations on the free complex sphere.
+\begin{enumerate}
+\item For a pairing $\pi$ of a sign row $\eta$ matching opposite signs, its contraction is
+\[
+ \sum_J\delta_\pi(J)x_J^\eta=1,\qquad
+ x_J^\eta=x_{j_1}^{\eta_1}\ldots x_{j_s}^{\eta_s},
+\]
+where $\delta_\pi$ requires indices equal along each string and allows coincidences between strings.
+\item For $w\in F_\infty'$ the homogeneous lift of $w$ consists of
+\[
+ x_I=x_J\qquad\big(c(I)=c(J),\ [I][J]^{-1}=f(w)\big)
+\]
+for every assignment $f$ of the letters of $w$ to coordinates. Equality in the second test is in the free group, so all representatives are used.
+\item For normal coordinates put $t_i=x_i x_i^*$. A path of nonzero integer steps $m_1,\ldots,m_r$ imposes
+\[
+ [t_c,Z t_b Z^*]=0,\qquad Z=x_{i_s}^{m_s}\ldots x_{i_t}^{m_t}
+\]
+for every consecutive part $s,\ldots,t$ and all coordinate choices, including the empty part $Z=1$. Here $x^{-a}=(x^*)^a$ for $a>0$.
+\end{enumerate}
+In each case the equations are imposed in all dimensions.
+\end{defn}
+
+The lift of the identity is already interesting. It gives $x_i x_i^*=x_i^*x_i$ and $t_i x_j=x_j t_i$. The empty path gives only $[t_i,t_j]=0$. This distinction is visible even over the free torus.
+
+\begin{defn}\label{pures}
+A family $S$ of subspaces of the free complex spheres containing the classical spheres is called a purely complex sphere if it has one of the following presentations.
+\begin{enumerate}
+\item The equations are the contractions of a category of pairings matching opposite signs.
+\item The coordinates are normal and the remaining equations are homogeneous lifts of phase relations and commutations along paths as in Definition~\ref{tests}.
+\end{enumerate}
+The collections of phase relations and paths may be empty. We impose no additional equations.
+\end{defn}
+
+Here a category is understood in the usual sense of colored partitions of Tarrago and Weber \cite{twq}. Equivalently we use one-row diagrams containing the elementary opposite pairs and closed under tensor product, rotation, reflected adjoint and contraction of adjacent opposite legs. Thus the definition is in terms of coordinate equations. It does not test the isometry group of a candidate sphere. The requirement on presentations matters, since the classical points and the standard torus alone will not determine the space.
+
+For example, the contractions of the noncrossing pairings follow by successively summing adjacent pairs. For the crossing of the $2$ strings on $++--$ we obtain
+\[
+ \sum_{i,j} x_i x_j x_i^*x_j^*=1.
+\]
+Together with the sphere equations this gives $\sum_{i,j}[x_i,x_j][x_i,x_j]^*=0$. The other colorings of the classical category give commutation with adjoints as well.
+
+We start with the geometry of the homogeneous lifts. Given the torus, we can vary the radii independently subject to the sphere equation, as in the real construction of \cite{cubes}.
+
+\begin{defn}
+For $F_N\to\Gamma\to\mathbb Z^N$ let $S_\Gamma\subset S^{N-1}_{\mathbb C,+}$ be given by
+\[
+ x_I=x_J\qquad\text{when}\qquad c(I)=c(J),\quad g_I=g_J.
+\]
+The signs can be placed differently in $I,J$.
+\end{defn}
+
+For instance $x_i x_i^*=x_i^*x_i$ and $x_i x_i^*x_j=x_j x_i x_i^*$ hold even for the free group. Thus $t_i=x_i x_i^*$ are central positive elements summing up to $1$. We have classical points on the whole complex sphere, since $g_I=g_J$ implies $d(I)=d(J)$. In fact we have the following description.
+
+\begin{prop}\label{radii}
+The standard torus of $S_\Gamma$ is $T_\Gamma$. For every $r_i\geq0$ with $\sum_i r_i^2=1$ the substitution $x_i=r_i g_i$ gives a representation of $C(S_\Gamma)$. At strictly positive radii the quotient by $t_i=r_i^2$ is exactly $C^*(\Gamma)$.
+\end{prop}
+\begin{proof}
+The scalar factors in the 2 monomials agree by the content condition. Conversely, for $r_i>0$ the elements $x_i/r_i$ in the quotient are unitaries. If $g_I=1$ then $d(I)=0$, so $c(I)_i=2a_i$ for some integers $a_i\geq0$. Take as companion the word
+\[
+ J=(1\,1^{-1})^{a_1}\ldots (N\,N^{-1})^{a_N}.
+\]
+Cancelling the common scalar in $x_I=x_J$ proves the relation $I$ for the new unitaries. Taking $r_i=1/\sqrt N$ gives the torus assertion.
+\end{proof}
+
+Here is a useful description including the boundary of the simplex. We use $g_i$ also for the images of the free generators in $\Gamma_N$.
+
+\begin{thm}\label{minrad}
+For a purely complex torus the algebra of $S_{\Gamma_N}$ is the subalgebra
+\[
+ C^*(r_i\otimes g_i\mid 1\leq i\leq N)
+ \ \subset\ C(\Omega_N)\otimes C^*(\Gamma_N),
+\]
+where $\Omega_N=\{r\in[0,1]^N\mid\sum_i r_i^2=1\}$ has coordinate functions $r_i$. Moreover, a normal presentation in Definition~\ref{pures} involving at least one homogeneous lift gives exactly such a sphere.
+\end{thm}
+\begin{proof}
+The proposed algebra satisfies the relations. Conversely, in an irreducible representation of the universal algebra the central $t_i$ are scalars $r_i^2$. If $A=\{i\mid r_i>0\}$, the remaining coordinates are zero. On $A$ the argument of Proposition~\ref{radii} gives the full group relations of the subgroup generated by the $g_i$ with $i\in A$. This subgroup is a retract by sending unused indices to any one index in $A$. Thus every irreducible representation factors through evaluation of the proposed algebra at the point $r$. This proves faithfulness.
+
+Now suppose the equations include the homogeneous lifts of $R\subset F_\infty'$ with $R\ne\emptyset$. Identifying all letters of any one member gives the free group identity. Its lift makes the $t_i$ central. Consequently every path equation holds automatically. Let $M$ be the normal closure of all relabelings of $R$ in $F_\infty$. At a point $r$ as above the active unitaries satisfy every relabeled relation of $R$ with labels in $A$, by using the companion of Proposition~\ref{radii}. These generate all the relations on $A$, by retracting any expression in the normal closure onto $A$. Hence this representation factors through the same algebra for $\Gamma_N=F_N/(M\cap F_N)$. Conversely its coordinates satisfy all the prescribed equations. This proves the last assertion.
+\end{proof}
+
+We will denote this sphere by $S_\Gamma$, suppressing the dimension. The description shows in particular that every pure torus gives a sphere of the second kind, by taking the lifts of all its relations. The same description identifies the real section.
+
+\begin{prop}\label{realcentral}
+If $\Delta_N$ is obtained from $\Gamma_N$ by imposing $g_i^2=1$, the real section of $S_\Gamma$ is the sphere associated to $\Delta_N$ in \cite{cubes}.
+\end{prop}
+\begin{proof}
+The real section has central squares. At positive radii on the active set we obtain the group relations there and self-adjoint unitaries. Conversely the models with the involutions of $\Delta_N$ satisfy all the lifted relations. The same retraction argument applies after imposing the squares. On the real sphere of \cite{cubes} the identical description follows by using adjacent equal pairs for the companion of each relator.
+\end{proof}
+
+We next compare the actions on the $2$ spaces, for which permutation symmetry alone will suffice.
+
+In the symmetric case the group of permutations acts on the coordinates and the torus acts diagonally. These actions combine into the semidirect product in the sense of Wang \cite{wcp}. We use the notation
+\[
+ K_N^\Gamma=\widehat{\Gamma}\rtimes S_N,\qquad
+ C(K_N^\Gamma)=C^*(\Gamma)\otimes C(S_N),\qquad
+ u_{ij}=g_i\otimes p_{ij},
+\]
+where $p_{ij}(\sigma)=\delta_{i,\sigma(j)}$. In particular $K_N^{\mathbb Z^N}=K_N$. With all the supports central, $K_N^{F_N}$ is the largest possibility inside $K_N^+$. This is the unitary counterpart of the construction of Raum and Weber \cite{rwg}, see also Maa\ss en \cite{maa} and \cite{pure}.
+
+Indeed the central projections $E_\sigma=\prod_i p_{i,\sigma^{-1}(i)}$ sum to $1$. On each nonzero summand we have one unitary $v_i$ per row, at column $\sigma^{-1}(i)$, with no further conditions in the free case. The decomposition follows by expanding the product of the row sums. Repeated columns give zero, and distinct permutations give orthogonal projections.
+
+\begin{prop}\label{central}
+For symmetric $\Gamma$ and $X=T_\Gamma,S_\Gamma$ we have
+\[
+ G^+(X)\cap K_N^{F_N}=K_N^\Gamma
+\]
+and the diagonal torus of $G^+(X)$ is $T_\Gamma$.
+\end{prop}
+\begin{proof}
+The substitution $x_i\to g_i\otimes x_{\sigma^{-1}(i)}$ preserves the relations, giving the action of $K_N^\Gamma$. Conversely, in each corner we have $X_i=v_i\otimes x_{\sigma^{-1}(i)}$. For $g_I=1$ use this relation on the torus, or its companion from Proposition~\ref{radii} on the sphere with the second leg evaluated on the torus. Thus $v_I=1$, giving the required factorization. For diagonal matrices only the identity permutation occurs.
+\end{proof}
+
+\section{Normal coordinates}
+
+We first isolate a calculation which will be used twice. Let $S$ have normal coordinates and admit all the models $x_j=r_j g_j$ of Proposition~\ref{radii} for a group $F_N\to\Gamma\to\mathbb Z^N$ in which distinct generators do not commute.
+
+\begin{lem}\label{normal}
+Under these assumptions $G^+(S)\subset K_N^+$. If in addition the $t_i$ are central on $S$, the $p_{ij}$ are central on $G^+(S)$.
+\end{lem}
+\begin{proof}
+Evaluating $X_i X_i^*=X_i^*X_i$ at a coordinate vertex gives the normality of $u_{ij}$. At equal radii the terms of weight $e_j-e_k$, with $j\ne k$, give
+\[
+ u_{ij}u_{ik}^*\otimes g_jg_k^{-1}
+   =u_{ik}^*u_{ij}\otimes g_k^{-1}g_j.
+\]
+The group elements are distinct. Hence both coefficients vanish. The row sum argument of Proposition~\ref{torusrows} proves the first assertion. In particular
+\[
+ X_iX_i^*=\sum_j p_{ij}\otimes t_j.
+\]
+In the central case, evaluate $[X_i X_i^*,X_b]=0$ at positive radii. Reading the coefficient of $g_k$ and dividing by $r_k$ gives
+\[
+ \sum_j r_j^2[p_{ij},u_{bk}]=0.
+\]
+Letting the squared radii tend to each of the vertices proves the assertion.
+\end{proof}
+
+The following result shows that the isometries of the centrally varying radii can be computed without any assumption of invariance under identifications.
+
+\begin{thm}\label{sphere}
+For any symmetric quotient $F_N\to\Gamma\to\mathbb Z^N$ the diagonal tori of $G^+(S_\Gamma)$ and $G^+(T_\Gamma)$ are $T_\Gamma$. We have
+\[
+ G^+(S_\Gamma)=
+ \begin{cases}
+ U_N&\text{if }\Gamma=\mathbb Z^N,\\
+ K_N^\Gamma&\text{otherwise},
+ \end{cases}
+\]
+with $K_N^\Gamma=\widehat{\Gamma}\rtimes S_N$.
+\end{thm}
+\begin{proof}
+The diagonal assertion follows from Proposition~\ref{central}. If $\Gamma$ is nonabelian then no 2 distinct generators commute, by symmetry. Lemma~\ref{normal} and Proposition~\ref{central} give the result. Otherwise $S_\Gamma$ is the classical sphere, since all the coordinates and their adjoints commute and all classical points occur. Expanding $[X_a^*,X_b]=0$ gives $[u_{aj}^*,u_{bk}]=0$ since the functions $\bar z_j z_k$ are independent by homogeneity and polarization. The entries are normal, hence commute with each other as well by the spectral theorem. The classical action gives equality.
+\end{proof}
+
+For the classical torus we have the following familiar computation, which we include for comparison with the sphere.
+
+\begin{prop}\label{classic}
+We have $G^+(\mathbb T^N)=K_N$ in the complex affine convention.
+\end{prop}
+\begin{proof}
+In $[Y_i,Y_k]=0$ the coefficient of $g_j^2$ gives $u_{ij}u_{kj}=u_{kj}u_{ij}$. For $i\ne k$ the range projections are orthogonal, so both products are zero. Since $\sum_k p_{kj}=1$, we obtain $u_{ij}=u_{ij}p_{ij}$ and $q_{ij}\leq p_{ij}$. Summing gives equality. Now $[Y_i^*,Y_k]=0$ gives $[u_{ia}^*,u_{kb}]=0$ for $a\ne b$, and the remaining relations hold by normality and column orthogonality. This gives the upper bound, and the monomial unitaries act.
+\end{proof}
+
+It follows that for every symmetric $\Gamma$ the largest quantum group acting on both spaces is $K_N^\Gamma$. In the free case the 3 groups that we have encountered fit into the diagram
+\[
+ G^+(S_{F_N})=K_N^{F_N}\ \subset\ K_N^+\ \subset\ G^+(T_{F_N}).
+\]
+The first inclusion forgets centrality and the second one forgets normality.
+
+We consider now the other possibility in the normal presentation. We want to see which operations on paths follow from the sphere equations. Let $L(S)$ consist of all paths for which the equations of Definition~\ref{tests} hold, including the equations on their consecutive parts. If no commutation of squared radii holds universally, we have $L(S)=\emptyset$.
+
+\begin{lem}\label{rev}
+For a path in $L(S)$ with product $Z$, we have
+\[
+ [t_c,ZZ^*]=[t_b,Z^*Z]=0
+\]
+for all $b,c$, and the reversed path with all signs changed belongs to $L(S)$.
+\end{lem}
+\begin{proof}
+We use induction on the length. The assertion for the empty path is immediate. Summing the endpoint relation over $b$ gives the first identity. For the second, write $Z=x_i^m V$ and use the reversed shorter path for $V^*t_i^{|m|}V$. To justify the power, one can proceed as follows. Put $B=V^*t_iV$ and $H=V^*V$. By induction $[t_i,VV^*]=0$, so $B$ commutes with $H$ and
+\[
+ B^s=H^{s-1}V^*t_i^sV\qquad(s\geq1).
+\]
+Both $H,B$ commute with $t_b$. The remaining factor $V^*t_i^sV$ is supported on the support of $H$, where $H$ is injective in a faithful Hilbert space representation. This gives the second identity. Finally
+\[
+ 0=Z^*[t_c,Zt_bZ^*]Z=[Z^*t_cZ,t_b]Z^*Z.
+\]
+The commutator is supported on the support of $Z^*Z$, proving the reversed relation. The same reasoning applies to every consecutive part.
+\end{proof}
+
+Merging consecutive steps requires a little care since the coordinates need not be partial isometries. In particular a pair of canceling steps gives a power of a squared radius.
+
+\begin{prop}\label{merge}
+If a path belongs to $L(S)$, adding $2$ consecutive steps and erasing a zero sum gives another path in $L(S)$.
+\end{prop}
+\begin{proof}
+Use the same coordinate $i$ for the $2$ steps $a,b$. Write the product as $Z x_i^a x_i^b V$, and put $T=Vt_jV^*$ and $m=a+b$. The subpaths and Lemma~\ref{rev} give
+\[
+ [t_i,T]=[t_i,Z^*Z]=0,\qquad
+ [t_c,H]=[t_c,B_i]=0,\qquad H=ZZ^*,\quad B_i=Zt_iZ^*.
+\]
+For $s=(|a|+|b|-|m|)/2$ use $x_i^a x_i^b=t_i^s x_i^m$, with $x_i^0=1$. Let $D_i$ denote the original conjugate of $T$ by $Z x_i^a x_i^b$ and put $C_i=Zx_i^m T(x_i^m)^*Z^*$. We have
+\[
+ H^{2s}D_i=B_i^{2s}C_i
+\]
+since $B_i Z=H Zt_i$ and $[B_i,H]=0$. Thus $B_i^{2s}[t_c,C_i]=0$. For $m\ne0$ we have $0\leq C_i\leq\|T\|B_i$, which gives $[t_c,C_i]=0$ on the support of $B_i$ and hence everywhere. For $m=0$ the element $C_i$ is independent of $i$. Sum over $i$ and use the fact that $\sum_i B_i^{2s}$ has the same support as $\sum_i B_i=H$. This proves the required relation also after a cancellation.
+
+Every consecutive part of the shortened word either was already available or comes by this operation from a consecutive part of the original path. This includes the empty part.
+\end{proof}
+
+Thus the operations used for the integer diamonds in \cite{pure} follow from the geometry of the paths. In particular no closure under addition need be imposed on a set of defining equations. We will return to the converse, namely the separation of the resulting paths, after studying the pairing case.
+
+\section{Spheres associated to pairings}
+
+We come now to the spheres of the first kind in Definition~\ref{pures}. We recall the classification of Mang and Weber \cite{mw1,mw}. A sign row is read as a walk on the integers starting at $0$, taking a step up at $+$ and down at $-$. The height of a step is the lower endpoint of the edge traversed. Thus opposite steps have the same height when the sum of the signs strictly between them is zero.
+
+\begin{thm}[Mang and Weber]\label{MW}
+The categories of pairings matching opposite signs are the following.
+\begin{enumerate}
+\item In $\mathcal I_D$ the ends of each string have the same height. A crossing of $2$ strings is allowed only if the distance between their heights is outside $D$, where $D\subset\mathbb N_0$ is additive, possibly empty.
+\item In $\mathcal S_d$ the $2$ heights must agree modulo $d$, with $d\geq1$. All crossings are allowed.
+\end{enumerate}
+Each choice gives a category, without repetitions.
+\end{thm}
+\begin{proof}
+The first classification in \cite{mw1} gives the cyclic series and reduces the rest to the case of zero charge between paired legs. In this case the color distance is the absolute difference of heights, and the second classification in \cite{mw} gives the semigroups $D$. In their notation $\mathcal I_\emptyset=\mathcal S_0$.
+\end{proof}
+
+We write $G_\mathcal C=U_N^D,U_N^{(d)}$ for the corresponding easy groups, so that
+\[
+ Fix(u^{\otimes\eta})=span\{\xi_\pi\mid\pi\in\mathcal C(\eta)\},
+ \qquad \xi_\pi=\sum_J\delta_\pi(J)e_J .
+\]
+Here the tensor factors are $u$ or $\bar u$ according to the signs. The 2 endpoints $U_N,U_N^+$ occur for $\mathcal S_1,\mathcal I_{\mathbb N_0}$ respectively.
+
+\begin{defn}\label{pays}
+We denote by $S_{\mathcal C}$ the universal sphere with equations
+\[
+ \sum_J\delta_\pi(J)x_J^\eta=1
+\]
+for every sign row $\eta$ and every $\pi\in\mathcal C(\eta)$.
+\end{defn}
+
+This presentation is the specialization $I=\{1\}$ of the intermediate affine homogeneous space in \cite{affine}. It also gives the one-column partition quantum space of Jung and Weber \cite{jw} when we take all the pairings in $\mathcal C$. We give the arguments we need, in particular because we wish to work with the universal algebras. For the first column space $S_{\min}$ we use the subalgebra of $C(G_\mathcal C)$ generated by the $u_{i1}$.
+
+Let us check the identification with $X_{N,1}(\mathcal C)$ of Jung and Weber. For a one-row pairing their relation is exactly the displayed contraction. For a pairing with $2$ rows, label the through strings by a tuple $I$. Denote by $A_I,B_I$ the products on the upper and lower rows, respectively, summed over the pairs internal to the row, with the original colors on each row. When there is only one column the relation is
+\[
+ A_I=B_I\qquad\text{for every }I.
+\]
+Indeed the column indices are all $1$, so they agree on every string. Bending the pairing into one row gives the middle equality below, and doing the same with the pairing composed with its adjoint in either order gives the other $2$,
+\[
+ \sum_I A_I^*A_I=\sum_I A_I^*B_I=\sum_I B_I^*B_I=1 .
+\]
+Here closed loops are erased in the category, and the internal pairs on the $2$ remaining rows are summed independently. Thus $\sum_I(A_I-B_I)^*(A_I-B_I)=0$, as desired. This argument uses all the pairings in the category.
+
+\begin{prop}\label{pairaction}
+The first column space is contained in $S_{\mathcal C}$, and $G_\mathcal C$ acts on both spaces. On either space its action is ergodic, with the same invariant distribution of the coordinates.
+\end{prop}
+\begin{proof}
+The row equation $\xi_\pi^*u^{\otimes\eta}=\xi_\pi^*$ gives the contraction on the first column by applying it to $e_1^{\otimes|\eta|}$. Applying it to the column of monomials instead gives preservation of the contraction on the universal sphere. The action on the first column space is given by the coproduct.
+
+Averaging a column of monomials of type $\eta$ over $G_\mathcal C$ amounts to multiplying by the orthogonal projection onto the span of the $\xi_\pi$. Its scalar products against these vectors are all $1$ by the equations. Hence the average is the projection of $e_1^{\otimes|\eta|}$, with scalar entries. Density proves ergodicity and gives the assertion on distributions.
+\end{proof}
+
+The classical sphere is contained in the first column space, by restriction to $U_N$. At the other end, the following observation allows us to compute the standard torus without knowing whether the $2$ spaces coincide.
+
+\begin{prop}\label{pairtor}
+The standard torus of $S_{\mathcal C}$ is exactly the diagonal torus $T_\Lambda$ of $G_\mathcal C$, and $S_\Lambda\subset S_{\mathcal C}$.
+\end{prop}
+\begin{proof}
+Substituting $x_i=g_i/\sqrt N$ with unitary $g_i$ in a contraction with $s$ strings gives the average of $N^s$ unitary words equal to $1$. Thus every word is $1$, by summing $(1-v)^*(1-v)$ over these words $v$. These are exactly the diagonal relations of the group. In the models $x_i=r_i g_i$ the same words disappear, leaving a factor $\sum_i r_i^2=1$ for each string. Theorem~\ref{minrad} gives the inclusion.
+\end{proof}
+
+We recall the presentation of this torus from \cite{crossing}, writing $a_{i,h}$ for the translates to distinguish them from the sphere coordinates $x_i$. A positive step at height $h$ and the negative step returning along it use the same generator of translates, with opposite exponents. For related graph products see Mang \cite{mang}.
+
+\begin{prop}\label{toruspresentation}
+Write $a=g_1$ and $a_{i,h}=a^h(g_i a^{-1})a^{-h}$. Then $\Lambda$ is the semidirect product by the shift $a$ of the group on $a_{i,h}$, subject to $a_{1,h}=1$ and the following relations.
+\begin{enumerate}
+\item For $\mathcal I_D$ we have $[a_{i,h},a_{j,l}]=1$ when $|h-l|\notin D$.
+\item For $\mathcal S_d$ all the $a_{i,h}$ commute and $a_{i,h+d}=a_{i,h}$.
+\end{enumerate}
+There are no further relations.
+\end{prop}
+\begin{proof}
+A diagonal matrix fixes a pairing tensor precisely when each labeling of its strings gives a relator. Moving $a$ to the right replaces each step of height $h$ and label $i$ by $a_{i,h}^{\pm1}$. In the first case this gives the presentation of \cite{crossing}. Indeed, an innermost string cancels because the intervening legs cross it and hence commute with it. Conversely each allowed distance occurs in a crossing, and labeling just the 2 crossing strings nontrivially gives the commutation at that distance. We recall the construction for positive distances below. At distance zero one uses the 3 mutually crossing strings on $+-+-+-$.
+
+For $\mathcal S_d$ the same argument gives all commutations. On the walk with $d+1$ positive steps followed by $d+1$ negative steps, interchange the matches at heights $0,d$. Label just one of these strings by $i$ and all the others by $1$. This gives $a_{i,0}=a_{i,d}$. Conversely commutation and periodicity cancel every string.
+\end{proof}
+
+For instance, consider $2$ successive steps of opposite signs. The starting vertex is $0$, and we have
+\[
+ g_i g_j^{-1}=a_{i,0}a_{j,0}^{-1},\qquad
+ g_i^{-1}g_j=a_{i,-1}^{-1}a_{j,-1}.
+\]
+Thus changing the signs changes the height as well as the exponents. For the walk with signs $++--$ we have
+\[
+ g_i g_j g_k^{-1}g_l^{-1}
+ =a_{i,0}a_{j,1}a_{k,1}^{-1}a_{l,0}^{-1}.
+\]
+The $2$ middle factors disappear when $j=k$. With all $4$ indices available, simultaneous translation of the heights by $h$ amounts to conjugation by $a^h$.
+
+In particular the category itself is visible on the torus. This also follows from the following more precise test.
+
+\begin{prop}\label{indep}
+For $N\geq3$ the pairings matching opposite signs whose contractions hold on $T_\Lambda$ are exactly those of $\mathcal C$. Thus the pairing spheres are distinguished by their standard tori already in dimension $3$.
+\end{prop}
+\begin{proof}
+If a string has ends at distinct heights, taken modulo $d$ in the cyclic case, label it by $2$ and all the others by $1$. The group of translates detects the discrepancy by abelianization. In the line case if a forbidden crossing occurs, label its strings by $2,3$ and all others by $1$. We get a commutator of $2$ free generators, possibly inverted, as seen by sending the other translates to $1$. Thus the contraction fails on the torus. The converse follows from Proposition~\ref{pairtor}.
+\end{proof}
+
+We will need a particular walk of \cite{crossing} for the computation of the isometries. Go up $r$ steps, come back and repeat the excursion. At each height the $4$ visits have signs $+,-,+,-$. The only matches at this height are
+\[
+ P=(12)(34),\qquad Q=(14)(23).
+\]
+At $i<j$ we have crossings precisely for a lower $P$ and a higher $Q$. Consequently, for $\mathcal I_D$, marking the levels of type $Q$ gives exactly the subsets $S$ of $\{0,\ldots,r-1\}$ satisfying
+\[
+ j\in S,\quad i<j,\quad j-i\in D\quad\Longrightarrow\quad i\in S.
+\]
+We call these the ideals for the partial order $i\prec j$ given by $i<j$ and $j-i\in D$. This is a partial order by additivity. In particular for $k>0$ outside $D$ the ideal generated by $k$ does not contain $0$. This gives the promised crossing at distance $k$, with $r=k+1$.
+
+\section{Quantum isometries of the pairing spheres}
+
+If a group acts on a sphere, a relation obtained by summing over indices need not yield all the corresponding tensor coefficients separately. Our first observation is that we recover a specific fixed vector on each row. This is the column of the Haar projection at the first coordinate vector.
+
+\begin{lem}\label{column}
+Let $G=G_\mathcal C$ and let $G\subset H\subset U_N^+$ act on a space $S$ with $S_{\min}\subset S\subset S_{\mathcal C}$. For every sign row $\eta$ the Haar projections onto the fixed vectors satisfy
+\[
+ P_H^\eta e_1^{\otimes|\eta|}=P_G^\eta e_1^{\otimes|\eta|}.
+\]
+In particular the vector on the right is fixed by $H$.
+\end{lem}
+\begin{proof}
+Put $e=e_1^{\otimes|\eta|}$. Evaluate the action at the classical point $(1,0,\ldots,0)$ and apply Haar integration on $H$. The contractions on $S$ give
+\[
+ \xi_\pi^*P_H^\eta e=1=\xi_\pi^*e
+\]
+for every $\pi\in\mathcal C(\eta)$. Since $Fix(H)\subset Fix(G)$ on this row, projection onto the span of these vectors gives the result.
+\end{proof}
+
+For a row $\eta$ followed by its reversed, sign-changed row the fixed vectors identify with the intertwiners of the representation on $\eta$. We use the Hilbert--Schmidt scalar product, with the column vector at the first coordinate corresponding to the rank one matrix $ee^*$. Hence the orthogonal projection of $ee^*$ onto $End_G(u^{\otimes\eta})$ belongs to $End_H(u^{\otimes\eta})$. This will be used $3$ times.
+
+\begin{prop}\label{cycs}
+For $\mathcal C=\mathcal S_d$ the only possibility in Lemma~\ref{column} is $H=G$.
+\end{prop}
+\begin{proof}
+We assume $N\geq2$. Take $d+1$ positive signs. The heights are $0,\ldots,d$, so only the first and last coincide modulo $d$. Thus the endomorphism space is spanned by $1$ and the flip $F$ of the first and last legs. The projection of $ee^*$ onto it has a nonzero $F$ coefficient. Indeed its scalar products with $1,F$ are both $1$, whereas the traces of $1,F$ are different. Hence $F$ intertwines for $H$.
+
+The pairing obtained by bending this flip has a string with gap charge of absolute value $d$. The category generated by the pairing and the elementary cups and caps lies in $\mathcal S_d$. It cannot belong to the line series, and if it is $\mathcal S_l$, we have $l\mid d$ by the string just found, and $d\mid l$ by inclusion. By Theorem~\ref{MW} the category is $\mathcal S_d$. Thus all its tensors are fixed for $H$, giving the result by Woronowicz's Tannakian duality \cite{wor2}.
+\end{proof}
+
+For the line series we first dispose of distance zero. The only other distances we shall need to test are positive, using the double excursions of Section 4.
+
+\begin{lem}\label{zeropair}
+For $\mathcal C=\mathcal I_D$ with $0\notin D$, the pairing $(14)(25)(36)$ on the alternating row of length $6$ is fixed for $H$ under the hypotheses of Lemma~\ref{column}.
+\end{lem}
+\begin{proof}
+All $6$ matchings of the positive positions to the negative ones occur, and $5$ are noncrossing. The projection of $e_1^{\otimes6}$ onto the span of their tensors is a nonzero multiple of their sum. Indeed it is invariant under separate permutations of the $2$ sets of positions, and averaging any one of the vectors over these permutations gives the same vector. It is nonzero since each scalar product with $e_1^{\otimes6}$ is $1$. Subtracting the $5$ noncrossing tensors gives the remaining tensor. This does not require independence in small dimensions.
+\end{proof}
+
+Consider the double excursion and put $V=u^{\otimes r}\otimes\bar u^{\otimes r}$. In the underlying Hilbert space group together the $2$ visits to each height of the first excursion. This is an identification of vector spaces, without making any assumption that the tensor factors of the representation commute. On the factor at $h$ put
+\[
+ p_h=\frac1N\xi\xi^*,\qquad \xi=\sum_i e_i\otimes e_i .
+\]
+In the endomorphism picture the match $P$ gives $Np_h$ and $Q$ gives the identity. Thus the endomorphisms are spanned by the projections
+\[
+ F_S=\prod_{h\notin S}p_h,\qquad S\text{ an ideal}.
+\]
+They commute, with $F_S F_T=F_{S\cap T}$. The following computation separates the projections which we need.
+
+\begin{lem}\label{atoms}
+For an ideal $S$ let $M(S)$ be its set of maximal elements, and put $m=|M(S)|$. The minimal projections of $End_G(V)$ for $N\geq2$ are
+\[
+ E_S=\prod_{h\notin S}p_h\prod_{h\in M(S)}(1-p_h).
+\]
+The coefficient of $E_S$ in the orthogonal projection of $ee^*$ onto this algebra, for $e=e_1^{\otimes 2r}$, is
+\[
+ c_S=N^{-(r-|S|)}\,N^{-2(|S|-m)}\,\big(N(N+1)\big)^{-m}.
+\]
+In particular adjoining an isolated maximal element incomparable with all members of $S$ divides this coefficient by $N+1$.
+\end{lem}
+\begin{proof}
+In a simultaneous eigenspace of the $p_h$, take the ideal generated by the positions where $p_h$ vanishes. It is $S$ exactly when the positions outside $S$ have value $1$ and all maximal positions of $S$ have value $0$. Thus $F_S=\sum_{T\subset S}E_T$ with the sum over ideals, including $S$. Each $E_T$ is nonzero for $N\geq2$ and belongs to the algebra by successive subtraction.
+
+The coefficient is $\langle E_S e,e\rangle/Tr(E_S)$. For a single factor $p_h$, $1$ or $1-p_h$ the respective ratios are
+\[
+ \frac1N,\qquad \frac1{N^2},\qquad
+ \frac{1-1/N}{N^2-1}=\frac1{N(N+1)}.
+\]
+Multiplying proves the formula.
+\end{proof}
+
+For example, if $r=3$ and $D=2\mathbb N_0$, the only strict comparison is $0\prec2$. If $D=3\mathbb N_0$ instead, all $8$ subsets are ideals. Here is the separation in the latter case, with $r=3$. The unknown projections correspond to subsets containing $2$ and missing $0$.
+\begin{center}
+\begin{tikzpicture}[x=3.45cm,y=1.05cm,>=stealth,font=\small]
+\foreach \x/\a/\b in {0/2/{0,2},1/{1,2}/{0,1,2}}{
+ \node (a\x) at (\x,0) {$E_{\{\a\}}$};
+ \node (b\x) at (\x,1.3) {$E_{\{\b\}}$};
+ \draw[->,thick,magenta!75!black] (a\x)--node[right,black] {$\div(N+1)$}(b\x);
+}
+\draw[->,blue!60!black] (a0)--(a1);
+\draw[->,blue!60!black] (b0)--(b1);
+\end{tikzpicture}
+\end{center}
+Initially we know the sum of the $2$ projections on each vertical edge. For example, on the left we have
+\[
+ F_{\{0,2\}}-F_{\{0\}}=E_{\{2\}}+E_{\{0,2\}} .
+\]
+The indicated ratio of coefficients allows us to separate the endpoints. On the right one first subtracts the left edge, as well as all the terms missing $2$.
+
+\begin{prop}\label{allideals}
+Under the hypotheses of Lemma~\ref{column}, for $\mathcal C=\mathcal I_D$ every double excursion pairing in the category is fixed by $H$.
+\end{prop}
+\begin{proof}
+Assume $N\geq2$ and proceed by induction on $r$. For $r=1$ the $2$ possibilities are noncrossing. Put $k=r-1$. We already know $F_S$ if $k\notin S$ or $0\in S$. In the first case the top match is $P$, and can be inserted as adjacent cups at the $2$ upper turns of the shorter excursion. In the second the bottom match is $Q$, inserted at the $2$ lower turns, using a rotation. In either case deleting the indicated height leaves an allowed shorter pairing.
+
+If $0\prec k$, these possibilities exhaust the ideals. Otherwise an unknown ideal $S$ contains $k$ and misses $0$. No element of $S$ is above $0$ in the partial order. Thus $S\cup\{0\}$ is an ideal with $0$ incomparable to all elements of $S$.
+
+We know $E_T$ separately for $k\notin T$ by subtraction. For each unknown $S$, the projection
+\[
+ E_S+E_{S\cup\{0\}}
+\]
+is also known. Indeed expand $F_{S\cup\{0\}}$ and remove the terms with $k$ absent. All remaining terms occur in such pairs for ideals contained in $S$ and containing $k$. Subtract in increasing order of size. Here and below known means belonging to $End_H(V)$.
+
+By Lemma~\ref{column}, $End_H(V)$ contains $\sum_T c_T E_T$. Multiplying by the preceding sum of $2$ projections separates them since $c_{S\cup\{0\}}=c_S/(N+1)$. This recovers every $F_S$ and completes the induction.
+\end{proof}
+
+We can now prove Theorem B from the introduction.
+
+\begin{thm}\label{spherepair}
+For a category $\mathcal C$ of pairings matching opposite signs we have
+\[
+ G^+(S_{\mathcal C})=G_\mathcal C,\qquad T(S_{\mathcal C})=T_{diag}(G_\mathcal C)
+\]
+in every dimension. The isometry group equality holds also for the first column space, and more generally for every intermediate sphere on which $G_\mathcal C$ acts.
+\end{thm}
+\begin{proof}
+The torus computation is Proposition~\ref{pairtor}. Let $H$ be the quantum isometry group of any of the indicated spheres, using all its polynomial identities as in Section 1. It contains $G_\mathcal C$, so Proposition~\ref{cycs} settles the cyclic case. For $\mathcal I_D$ take the category generated by the pairings of Proposition~\ref{allideals} and by the one in Lemma~\ref{zeropair} when $0\notin D$. This category lies in $\mathcal I_D$, so is of line type by Theorem~\ref{MW}. Every allowed positive distance occurs by the principal ideal construction of Section 4, and distance zero occurs when allowed. Thus its parameter is exactly $D$. Woronowicz's Tannakian duality \cite{wor2} gives $H=G_\mathcal C$. In dimension $1$ all groups are the circle. The action on the concrete first column is the restriction of the coproduct, so the same answer holds there.
+\end{proof}
+
+This answers the question of Jung and Weber \cite{jw} about the least number of columns when the set $\Pi$ of defining partitions is any of the categories $\mathcal C$ of Mang and Weber. They require the $2$ actions
+\[
+ x_i\to\sum_j u_{ij}\otimes x_j,\qquad
+ x_i\to\sum_j u_{ji}\otimes x_j .
+\]
+Both exist for $G_\mathcal C$ by their action theorem. For the upper bound the first action suffices, by Theorem~\ref{spherepair}. Indeed, even if biunitarity is not assumed, applying the $2$ sphere equations to the images of every classical point gives $u^*u=\bar u^*\bar u=1$ by polarization, and the matrices are invertible.
+
+For a generating set $\Pi$ the same conclusion holds whenever its one-column space lies between $S_{\min}$ and $S_{\mathcal C}$. In applying this observation one has to check the direction of the inclusions. For $\Pi\subset\mathcal C$ we have automatically
+\[
+ S_{\min}\subset S_{\mathcal C}\subset X_{N,1}(\Pi)
+\]
+since fewer equations are imposed. Thus one must check that the one-column equations for $\Pi$ imply all the contractions. This is why we took $\Pi=\mathcal C$ above.
+
+The use of the first column is important here. For a reflection group its first column has orthogonal supports, so its classical points are confined to the coordinate axes. The spherical equations of the normal case keep the entire classical sphere.
+
+We can recover the group from less information than the full presentation. In fact for the first column $x_i=u_{i1}$ consider its moment vectors
+\[
+ m_\eta=\sum_I h(x_I^\eta)e_I
+\]
+for the Haar state $h$ of $G_\mathcal C$. They are the vectors $P_G^\eta e$ of Lemma~\ref{column}.
+
+\begin{cor}
+The largest compact quantum subgroup of $U_N^+$ fixing every $m_\eta$ is $G_\mathcal C$. Thus the distribution of the first column determines the quantum group among the pairing groups in each dimension.
+\end{cor}
+\begin{proof}
+The stabilizer $H$ contains $G_\mathcal C$, and $P_H^\eta e=P_G^\eta e$ since the latter vector is fixed by $H$. This equality is the only consequence of the action used in the proof of Theorem~\ref{spherepair}.
+\end{proof}
+
+Let us identify the $2$ known half-liberated examples. We have
+\[
+ S_{\mathcal C}=
+ \begin{cases}
+ S^{N-1}_{\mathbb C,**} & \text{for }\mathcal C=\mathcal S_2,\\[4pt]
+ S^{N-1}_{\mathbb C,*} & \text{for }\mathcal C=\mathcal I_{\mathbb N_0-\{0\}}.
+ \end{cases}
+\]
+The same $3$ strings occur in both calculations. Here are the positive triple and the alternating triple, followed in each case by the adjoint of the reversed triple.
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.78cm,line width=.8pt,font=\small]
+\foreach \t in {0,8}{
+ \begin{scope}[xshift=\t cm]
+ \foreach \x/\y/\h in {0/3/1.1,1/4/1.65,2/5/2.2}
+ \draw[magenta!80!black,preaction={draw=white,line width=3pt}] (\x,0)--(\x,\h)--(\y,\h)--(\y,0);
+ \ifnum\t=0
+ \foreach \x/\a in {0/a,1/b,2/c,3/a^*,4/b^*,5/c^*} \node[below=2pt] at (\x,0) {$\a$};
+ \foreach \x in {0,1,2} \draw[fill=white] (\x,0) circle (2.1pt);
+ \foreach \x in {3,4,5} \fill (\x,0) circle (2.1pt);
+ \else
+ \foreach \x/\a in {0/a,1/b^*,2/c,3/a^*,4/b,5/c^*} \node[below=2pt] at (\x,0) {$\a$};
+ \foreach \x in {0,2,4} \draw[fill=white] (\x,0) circle (2.1pt);
+ \foreach \x in {1,3,5} \fill (\x,0) circle (2.1pt);
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+In $\mathcal S_2$ a string matching opposite signs must join positions of opposite parities, and this suffices. Thus the first diagram can be used with any choice of stars on $a,b,c$, making the opposite choices on their partners. Write $A,B,C$ for these $3$ letters. For any fixed choice of stars the contraction gives
+\[
+ \sum_{a,b,c}(ABC-CBA)(ABC-CBA)^*=1+1-1-1=0 ,
+\]
+where the diagonal terms use the sphere equations. Hence $ABC=CBA$. Conversely these exchanges allow us to permute the odd and even positions separately, putting the paired legs next to one another.
+
+In $\mathcal I_{\mathbb N_0-\{0\}}$ the second diagram gives $ab^*c=cb^*a$ for coordinates. Conversely, in an allowed pairing choose a shortest interval which is a union of strings. Its strings are connected by crossings. Indeed the components of the crossing graph give a noncrossing partition of the legs, so if there were several components one of them would occupy a shorter interval. All the strings of our interval therefore have the same height. Its signs alternate, so the triple relation and its adjoint again allow the permutations within each parity. Contract the interval and proceed by induction. The projective spaces in these $2$ cases are also known.
+
+We give $2$ more geometric computations. By the projective space $P(S)$ we mean the space with coordinate algebra generated by the $x_i x_j^*$ in $C(S)$. Write $P^{N-1}_{\mathbb C,+}$ for the projective space of the free complex sphere in this convention. The real half-liberated sphere $S^{N-1}_{\mathbb R,*}$ is given on the free real sphere by $abc=cba$ for any $3$ coordinates, as in \cite{bg}.
+
+\begin{thm}\label{pr}
+The real and projective spaces of the pairing spheres are given by
+\[
+\begin{array}{c|cc}
+ \mathcal C&R(S_{\mathcal C})&P(S_{\mathcal C})\\[2pt]\hline
+ \mathcal S_d,\ d\text{ odd}& S^{N-1}_{\mathbb R}&P^{N-1}_{\mathbb C}\\
+ \mathcal S_d,\ d\text{ even}&S^{N-1}_{\mathbb R,*}&P^{N-1}_{\mathbb C}\\
+ \mathcal I_D,\ 0\notin D&S^{N-1}_{\mathbb R,*}&P^{N-1}_{\mathbb C}\\
+ \mathcal I_D,\ 0\in D,\ D\ne\mathbb N_0&S^{N-1}_{\mathbb R,*}&P^{N-1}_{\mathbb C,+}\\
+ \mathcal I_{\mathbb N_0}&S^{N-1}_{\mathbb R,+}&P^{N-1}_{\mathbb C,+}
+\end{array}
+\]
+in all dimensions. In particular only the choice at distance zero matters for the projective space in the line series.
+\end{thm}
+\begin{proof}
+Whenever distance zero is allowed, the alternating contraction of length $6$ gives $ab^*c=cb^*a$. Indeed the sum of $(ab^*c-cb^*a)(ab^*c-cb^*a)^*$ over the $3$ indices vanishes, by using the sphere equations on the diagonal terms and the contraction on the cross terms. Thus the $ab^*$ commute by $ab^*cd^*=cb^*ad^*=cd^*ab^*$. Their matrix is a projection of trace $1$, and all the classical points occur. This proves the classical projective assertions.
+
+For $0\in D$ take commuting tensor copies of the free complex sphere, with coordinates $y_{i,h}$ at $h\in\mathbb Z$, and let $z$ implement the shift by $1$ in the crossed product. In the model
+\[
+ x_i=y_{i,0}z,\qquad x_i x_j^*=y_{i,0}y_{j,0}^*
+\]
+every required contraction holds. Indeed, move the shifts to the right, and group the factors according to their height. At any one height the pairing is noncrossing, so all sums contract to $1$. Thus the projective algebra maps onto the projective algebra of the free sphere by the indicated coordinates. The reverse morphism is automatic, giving equality.
+
+On the real section the triple relation gives half-commutation whenever distance zero is allowed. In the cyclic case the flip on $d+1$ positive legs gives on this section
+\[
+ a x_{i_1}\ldots x_{i_{d-1}} b=b x_{i_1}\ldots x_{i_{d-1}} a
+\]
+by the same sum of squares argument. For $d$ odd, pairing up the interior indices consecutively and summing gives $ab=ba$.
+
+It remains to obtain half-commutation when $0\in D$ and $D\ne\mathbb N_0$. Then $1\notin D$. Take the double excursion with $r=2$, bottom $P$ and top $Q$. Before rotation the strings are
+\[
+ (1,4),\quad (5,8),\quad (2,7),\quad (3,6).
+\]
+Start at step $2$, one step before the upper turn, and label the strings $a,b,c,d$ in order of first appearance. The real contraction reads
+\[
+ \sum_{a,b,c,d} abcd\, b a d c=1
+\]
+where the sum is over coordinates. This gives $abcd=cdab$ by summing the squares of the differences. Thus the entries of the projection $(x_i x_j)$ commute. Evaluating at characters of their algebra gives rank one by the trace, hence $abcd=adcb=cbad$. Multiply by $d$ on the right and sum to obtain $abc=cba$.
+
+Conversely every string in the line series or an even cyclic series joins positions of opposite parities. Half-commutation allows arbitrary permutations within each parity, so these real contractions all hold on $S^{N-1}_{\mathbb R,*}$. For the noncrossing category the real sphere is free. This proves the table.
+\end{proof}
+
+\section{Quantum isometries of balanced lifts}
+
+Consider now a cube, given by a group $\mathbb Z_2^{*N}\to\Delta\to\mathbb Z_2^N$ with standard involutions $s_i$. We first explain the operation on the groups that we will be using. Denote by $\rho:F_N\to\mathbb Z_2^{*N}$ the map imposing the squares, and let $Q$ be the kernel of the quotient onto $\Delta$ from $\mathbb Z_2^{*N}$.
+
+\begin{defn}
+The balanced lift of $\Delta$ is the marked group
+\[
+ \Gamma=\langle (e_1,s_1),\ldots,(e_N,s_N)\rangle
+       \subset\mathbb Z^N\times\Delta.
+\]
+We denote the indicated generators by $g_1,\ldots,g_N$.
+\end{defn}
+
+In other words $\Gamma=F_N/(F_N'\cap\rho^{-1}(Q))$, with $F_N'$ the commutator subgroup. This explains the terminology, since we keep just those relators of the cube which can be read with signs so as to balance each index. More precisely we have the following description.
+
+\begin{prop}\label{lift}
+The balanced lifts are exactly the quotients $F_N\to\Gamma\to\mathbb Z^N$ for which the $g_i^2$ are central. We have
+\[
+ 1\longrightarrow 2\mathbb Z^N\longrightarrow\Gamma
+ \longrightarrow\Delta\longrightarrow 1
+\]
+with $2e_i$ sent to $g_i^2$, and the construction respects all relabelings which act on the cube.
+\end{prop}
+\begin{proof}
+For the indicated subgroup of the product, the kernel of projection onto $\Delta$ contains $2\mathbb Z^N$. It is contained in it by the map $\Delta\to\mathbb Z_2^N$. Conversely, if the squares are central, divide by the subgroup they generate, obtaining a group $\Delta$ mapping onto $\mathbb Z_2^N$. The map to $\mathbb Z^N$ is injective on the subgroup of squares, since their images are independent. Thus the product of the 2 maps is injective. The relabeling statement follows on both factors.
+\end{proof}
+
+There is also a simple description of the sphere in this case. If $|I|$ denotes the unsigned word obtained by forgetting the signs, then
+\[
+ g_I=g_J\quad\Longleftrightarrow\quad
+ d(I)=d(J),\qquad s_{|I|}=s_{|J|}.
+\]
+Thus we are coloring the equal-content equations of the real sphere in \cite{cubes} in all possible ways having the same signed count.
+
+\begin{prop}\label{real}
+For a symmetric reflection group $\Delta$ with balanced lift $\Gamma$ we have
+\[
+ R(K_N^\Gamma)=H_N^\Delta=\widehat{\Delta}\rtimes S_N,
+\]
+where $R$ imposes self-adjointness of all entries. For a family coming from a relabeling invariant $Q$ we have $K^\Gamma=B(H^\Delta)$ in the notation of \cite{pure}.
+\end{prop}
+\begin{proof}
+In each permutation corner the real version imposes $g_i=g_i^{-1}$, so the first assertion follows from Proposition~\ref{lift}. For the second, the formula for $B$ in the group-theoretical case in \cite{pure} gives the normal subgroup $F'\cap\rho^{-1}(Q)$. Intersecting with the free group on the first $N$ letters gives precisely our presentation.
+\end{proof}
+
+For example, for the free cube $\Delta=\mathbb Z_2^{*N}$ we have
+\[
+ \Gamma=\big\langle g_1,\ldots,g_N\ \big|\ [g_i^2,g_j]=1\big\rangle .
+\]
+Indeed the group on the right has central squares and the correct quotient by them. Already in this example lifting the cube and taking the free torus give different spaces. In the first case we have the positive cubic equalities $g_i g_i g_j=g_j g_i g_i$. Their effect on the action will be quite substantial.
+
+We assume that the reflection group is uniform, meaning that all maps of the index set into itself induce endomorphisms. Here we use the terminology of \cite{cubes} for a marked group in fixed dimension. The extra condition of uniformity for a unitary easy family in \cite{pure} concerns restriction from one dimension to the next.
+
+For the balanced lift consider the space
+\[
+ V=\ker\left((\mathbb C^N)^{\otimes3}\to\mathbb C[\Gamma],
+                  \quad e_{ijk}\to g_i g_j g_k\right).
+\]
+Its orthogonal projection is an intertwiner for $u^{\otimes3}$ on $G^+(T_\Gamma)$. Indeed the relations are preserved by the action, so $V$ is invariant, and the representation is unitary. More explicitly, the row convention gives $P_V u^{\otimes3}(1-P_V)=0$, since the kernel has a real basis. The orthogonal complement is therefore invariant in the column convention. Complete reducibility of unitary corepresentations gives the claim.
+
+\begin{lem}\label{third}
+Suppose $\Delta$ is uniform and nonabelian. If $\Delta$ is not half-commutative, $V$ is spanned by the vectors
+\[
+ e_{iij}-e_{jii}\qquad(i\ne j).
+\]
+If $s_i s_j s_k=s_k s_j s_i$ holds throughout, $V$ is the negative eigenspace of the flip of the outside legs.
+\end{lem}
+\begin{proof}
+The $\mathbb Z^N$ component forces equal contents, since all signs are positive. Thus the degree $3$ computation for the real sphere in \cite{cubes} applies here to the torus. Explicitly, with content $iij$ the middle arrangement $iji$ cannot equal $iij$ in $\Delta$, by noncommutation. For distinct letters the exchange of neighbors would also give commutation. A cyclic permutation would give this after identifying 2 letters. This leaves only reversal, and a reversal on one triple of distinct letters gives all the others by symmetry. Group elements are linearly independent, giving the result.
+\end{proof}
+
+This is the point of the extra abelian factor. Without it the positive products $s_i^2s_j$ would all be equal for fixed $j$. For instance the following 2 pictures give the classes containing $112$ in dimension $3$, before and after the lift.
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=.73cm,font=\small]
+\draw[rounded corners,blue!65!black] (-.52,-.9) rectangle (2.52,1.43);
+\foreach \x/\y/\v in {0/1/112,0/-.4/211,1/.3/222,2/1/332,2/-.4/233}
+ \node at (\x,\y) {$\v$};
+\draw[->,thick] (2.76,.27)--(3.71,.27);
+\foreach \x in {4.45,6.45} \draw[rounded corners,magenta!75!black] (\x-.47,-.9) rectangle (\x+.47,1.43);
+\draw[rounded corners,magenta!75!black] (5,.0-.18) rectangle (5.9,.78);
+\foreach \x/\y/\v in {4.45/1/112,4.45/-.4/211,5.45/.3/222,6.45/1/332,6.45/-.4/233}
+ \node at (\x,\y) {$\v$};
+\node at (1,-1.47) {$\Delta$};
+\node at (5.45,-1.47) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+The class on the left splits into 3 classes on the right. We have assumed here that the generators do not commute.
+
+In dimension $3$ the difference between the $2$ cases of the lemma occurs on the $6$ words with content $123$. In the half-commutative case they give the $3$ classes
+\[
+ \{123,321\},\qquad \{132,231\},\qquad \{213,312\}.
+\]
+In the other case these classes split into singletons. To see the effect of this splitting, restrict the partial trace of the kernel projection to a diagonal vector $e_{ii}$ and an off-diagonal vector $e_{ij}$. Each reversal involving distinct outside letters contributes $1/2$ on the corresponding first $2$ legs. The diagonal vector always receives $2$ such contributions. The off-diagonal vector receives $1$ if the class with the third letter splits, and $2$ otherwise.
+
+\begin{prop}\label{generic}
+If $\Delta$ is uniform and not half-commutative, the balanced lift satisfies $G^+(T_\Gamma)=K_N^\Gamma$.
+\end{prop}
+\begin{proof}
+We have $N\geq3$, since 2 involutions always half-commute. The vectors in the first case of Lemma~\ref{third} are orthogonal with squared norm $2$. Taking the partial trace over the last leg of the projection onto $V$ gives
+\[
+ (id\otimes id\otimes Tr)(P_V)
+ =\frac12\big((N-1)D+1-D\big)
+ =\frac12\big(1+(N-2)D\big),
+\]
+where $D$ projects onto the span of the $e_{ii}$. Indeed the cross terms have different last indices. The partial trace is an intertwiner for $u^{\otimes2}$, by inserting and then removing the invariant vector $\sum_i e_i\otimes e_i$ for $u\otimes\bar u$. Thus $D$ is an intertwiner. This says that products of different entries of one row or column vanish, now without adjoints. As in Proposition~\ref{classic} this gives $p=q$.
+
+We have therefore $Y_i^2=\sum_a u_{ia}^2\otimes g_a^2$. Expanding $[Y_i^2,Y_j]=0$ gives
+\[
+ \sum_{a,b}[u_{ia}^2,u_{jb}]\otimes g_a^2g_b=0.
+\]
+The weights $2e_a+e_b$ distinguish all the ordered pairs, so the squares commute with all entries. They are normal, hence their supports $p_{ia}$ are central. We conclude by Proposition~\ref{central}.
+\end{proof}
+
+For the half-commutative case the trace has lost this information. Indeed the partial trace of the outside flip is the identity. We will use the flip itself, and the fact that a row sum is a unitary.
+
+Write $A,B,C$ for arbitrary entries of a biunitary acting on $T_\Gamma$. For a nonabelian half-commutative $\Delta$ we have
+\[
+ ABC=CBA
+\]
+by the second assertion of Lemma~\ref{third}, since the outside flip intertwines $u^{\otimes3}$. The following consequence uses just the positive triple products.
+
+\begin{lem}\label{twop}
+Under the above assumptions the entries of $p,q$ all commute with one another. The row sums $v_i=\sum_j u_{ij}$ are unitaries satisfying the relations of $\Gamma$, and we have
+\[
+ u_{ij}=p_{ij}v_i=v_iq_{ij},\qquad
+ v_i p_{ab}v_i^*=q_{ab},\qquad v_iq_{ab}v_i^*=p_{ab}
+\]
+for all the indices.
+\end{lem}
+\begin{proof}
+The row identities follow from Proposition~\ref{torusrows}, and the relations of $\Gamma$ follow by evaluating the second leg of the torus action at $g_j=1$. Fix $w=v_i$ for any $i$. By linearity $w^2$ commutes with every entry and $AwB=BwA$. Thus the unitary matrix with entries $a=Aw$ has commuting entries. They commute with their adjoints too, since every scalar matrix $a1_N$ commuting with this matrix commutes with its inverse. In particular $aa^*=a^*a$, or
+\[
+ p_A=w^*q_Aw,\qquad q_A=wp_Aw^*.
+\]
+Here the subscript $A$ refers to the position of the entry. Centrality of $w^2$ gives the other exchange, and the $p_A$ commute among themselves.
+
+Finally put $b=Bw$. Using $wBA=ABw$ and multiplying on the right by $w$ gives
+\[
+ (wbw^*)a=a(w^*bw)=a(wbw^*).
+\]
+The same inverse argument for the 2 unitary matrices gives commutation with adjoints as well. Hence all the $q_B$ commute with all the $p_A$, as required.
+\end{proof}
+
+In particular we can work on the atoms $E_{\sigma,\tau}$ of the 2 permutation matrices, allowing some of these atoms to be zero. At each step of a word in the $v_i^{\pm1}$ we exchange $\sigma,\tau$. For a positive letter the first permutation is used, and for a negative letter the second one is used, since $u_{ij}^*=q_{ij}v_i^*$.
+
+\begin{lem}\label{halfgroup}
+For a uniform nonabelian half-commutative $\Delta$, either $s_i s_j$ has finite order $2h$ independent of $i\ne j$, or $\Delta=\mathbb Z_2^{\circ N}$. In the second case a signed word $I$ is trivial in the balanced lift if and only if, for every index,
+\[
+ \#(\text{odd }+) =\#(\text{even }-),\qquad
+ \#(\text{even }+) =\#(\text{odd }-)
+\]
+among the occurrences of that index.
+\end{lem}
+\begin{proof}
+The order is constant by symmetry and is even if finite by the commuting signs. In the infinite case identify all generators except one, obtaining the infinite dihedral group. A trivial word has even length, and the distinguished letter must occur equally often in odd and even positions, by the normal form in this group. Conversely this property for every letter suffices, since the triple reversals permute the odd and the even positions separately, and we can arrange adjacent equal pairs. The universal half-commutative group also has the infinite dihedral group as a quotient on each pair, proving the claim. Adding zero signed counts to the parity condition gives exactly the 2 displayed equalities.
+\end{proof}
+
+We can now prove Theorem C from the introduction.
+
+\begin{thm}\label{balanced}
+Let $\Gamma$ be the balanced lift of a uniform reflection group $\Delta$, with $N\geq2$. We have $G^+(T_\Gamma)=K_N^\Gamma$ except for $\Delta=\mathbb Z_2^{\circ N}$. In the latter case
+\[
+ C(G^+(T_\Gamma))=C(S_N\times S_N)\rtimes\Gamma,
+ \qquad u_{ij}=p_{ij}v_i,
+\]
+where $p$ is the first permutation matrix and $v_i$ is the unitary of $g_i$ acting by the exchange of the factors. The subgroup obtained by imposing normality is $K_N^\Gamma$.
+\end{thm}
+\begin{proof}
+Propositions~\ref{classic} and \ref{generic} leave the nonabelian half-commutative case. Suppose first that the order in Lemma~\ref{halfgroup} is $2h$. We have
+\[
+ (g_i g_j)^h=(g_j g_i)^h
+\]
+since the 2 contents coincide. Multiply the corresponding identity in the $Y_i,Y_j$ on the left by $E_{\sigma,\tau}\otimes1$. By Lemma~\ref{twop} the common coefficient in the first leg is $E_{\sigma,\tau}(v_i v_j)^h=E_{\sigma,\tau}(v_j v_i)^h$. It is nonzero whenever the atom is nonzero. Comparing the weights in the second leg gives
+\[
+ e_{\sigma^{-1}(i)}+e_{\tau^{-1}(j)}
+ =e_{\sigma^{-1}(j)}+e_{\tau^{-1}(i)}.
+\]
+For $i\ne j$ this forces $\sigma^{-1}(i)=\tau^{-1}(i)$. Thus $p=q$, the supports are central and Proposition~\ref{central} applies.
+
+In the infinite case Lemma~\ref{twop} gives a surjection from the indicated full crossed product onto the algebra of the quantum group. For the converse use its canonical generators. The exchange is an action since the parity of the word length is well defined. The matrix $u_{ij}=p_{ij}v_i$ is biunitary, by the magic relations for $p$ and $q$ and the exchange rule. In a product $Y_I$ starting at the atom $(\sigma,\tau)$ the indices used in the second leg are as follows.
+\[
+ \begin{array}{c|cc}
+     &+&-\\ \hline
+ \text{odd position}&\sigma^{-1}(i)&\tau^{-1}(i)\\
+ \text{even position}&\tau^{-1}(i)&\sigma^{-1}(i)
+ \end{array}
+\]
+For a relator the first leg gives $E_{\sigma,\tau}v_I=E_{\sigma,\tau}$. Each equality of Lemma~\ref{halfgroup} is preserved in the second leg, the same permutation being used on its 2 sides. Thus the matrix defines a substitution on the torus. By the universal presentation in Section 1 this gives the inverse map, since the entries recover $p,q,v$. Normality identifies the 2 permutations, leaving the tensor product with $C(S_N)$. The inclusion is strict since the crossed product contains $C(S_N\times S_N)$ faithfully.
+\end{proof}
+
+For instance the counterexample of \cite{cubes} is obtained by mapping the 3 free involutions to the 3 transpositions in $S_3$ and dividing the free product by the commutator subgroup of the kernel. The resulting group is uniform and the quantum isometry group of the cube has noncentral squares. As observed there, $(s_1s_2s_3)^2\ne1$, so the group is not half-commutative. For its balanced lift both the torus and the sphere have the same quantum isometry group, with central supports. Passing back to the real version gives the reflection group of the cube and loses its extra quantum isometries.
+
+\section{Reflection partners and their characters}
+
+We now apply the results to the quantum groups $U_N^D$ associated to crossing distances by Mang and Weber \cite{mw}. Recall that a colored row is read as a walk on $\mathbb Z$, with a positive step for $u$ and a negative one for $\bar u$. The pairings in question match opposite steps on the same edge $\{h,h+1\}$, and $h$ is called the height of the string. Two strings may cross only when the distance between their heights is outside $D$.
+
+We take $D\subset\mathbb N_0$ additive and containing at least one element. In the construction of \cite{crossing} we put one standard reflection at each integer if $0\in D$, and 2 otherwise. Different reflections commute when their heights are different and the distance belongs to $D$. Apart from the involution relations there are no other relations. When $1\in D$ we retain just the reflections at height zero. Denote the resulting group by $W_D$.
+
+\begin{defn}
+Let $\Delta_D=D'[N]$ be the quotient of $\mathbb Z_2^{*N}$ by the relations holding for commuting signs and for every assignment of the letters to standard reflections of $W_D$, with repetitions allowed. We put
+\[
+ \Gamma_D=\langle(e_i,s_i)\rangle\subset\mathbb Z^N\times\Delta_D,
+ \qquad K_N^{D'}=K_N^{\Gamma_D},
+\]
+where $s_i$ are the marked generators of $\Delta_D$.
+\end{defn}
+
+Thus $K_N^{D'}$ is a purely complex partner of $U_N^D$. The torus used here is that of the partner. The diagonal torus of $U_N^D$ itself has a different construction, by translates of generators along the integer line \cite{crossing}.
+
+\begin{thm}\label{cross}
+The correspondence $U^D\to K^{D'}$ is injective on families and reverses inclusions. For $N\geq3$ we have
+\[
+ \begin{array}{c|cc}
+ D&G^+(S_{\Gamma_D})&G^+(T_{\Gamma_D})\\[2pt]\hline
+ \mathbb N_0&U_N&K_N\\
+ \mathbb N_0-\{0\}&K_N^{D'}&\text{the group of Theorem~\ref{balanced} with $2$ permutations}\\
+ 1\notin D&K_N^{D'}&K_N^{D'}
+ \end{array}
+\]
+where the $3$ lines exhaust the possibilities. For $N=2$ every $D\ne\mathbb N_0$ gives the second case.
+\end{thm}
+\begin{proof}
+The assignments are stable under relabeling, hence the groups are uniform. The inclusion reversal for the real partners in \cite{crossing} passes to the lifts by taking the product with the identity of $\mathbb Z^N$. Conversely, real versions recover the real partners by Proposition~\ref{real}, so \cite{crossing} gives injectivity.
+
+For $D=\mathbb N_0$ we have the commuting signs. For $D=\mathbb N_0-\{0\}$ we are evaluating in the infinite dihedral group. These evaluations give precisely $\mathbb Z_2^{\circ N}$, by the odd and even position test of Lemma~\ref{halfgroup}. Indeed the 2 standard reflections half-commute and each index can be isolated.
+
+If $1\notin D$ take reflections at $0,1,2$. Consecutive ones are free. The product in this order differs from its reversal, as seen by sending the third reflection to $1$, an allowed retraction of $W_D$. Thus the marked group is not half-commutative for $N\geq3$. On 2 letters one can always use 2 free reflections when $D\ne\mathbb N_0$. The conclusions follow from Theorems~\ref{sphere} and \ref{balanced}.
+\end{proof}
+
+The path is the example $D_*=\{0,2,3,\ldots\}$. In the following picture we join 2 heights when the corresponding reflections are free, so every other pair commutes.
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=.95cm]
+\draw[thick,blue!60!black] (-3.55,0)--(3.55,0);
+\foreach \x in {-3,...,3} {
+ \fill (\x,0) circle (2pt);
+ \node[below=2pt] at (\x,0) {$s_{\x}$};}
+\draw[magenta!80!black,line width=1.4pt] (0,0)--(2,0);
+\foreach \x in {0,1,2} \fill[magenta!80!black] (\x,0) circle (2.65pt);
+\draw[thin] (0,.12) .. controls (.35,.92) and (1.65,.92) .. (2,.12);
+\node[above] at (1,.68) {$s_0s_2=s_2s_0$};
+\end{tikzpicture}
+\end{center}
+In dimension 3 the shortest reduced relators in the path cube have length 30. The computation for this cube in \cite{cubes} uses their distribution. On the lifted torus we have used only the positive relations of degree 3 to obtain central supports. The longer relations still enter in identifying the group on each permutation summand.
+
+There is also a generation consequence of the construction.
+
+\begin{cor}
+For $0\in D$ and $N\geq3$ we have
+\[
+ \langle U_N^D,K_N^{D'}\rangle=U_N^+
+\]
+as compact matrix quantum groups.
+\end{cor}
+\begin{proof}
+The joint generation theorem of \cite{crossing} gives this with $H_N^{D'}$ in place of $K_N^{D'}$. Now use $H_N^{D'}=R(K_N^{D'})\subset K_N^{D'}$.
+\end{proof}
+
+This argument uses the real subgroup alone. The extra phases have a more visible effect when computing the distribution of the character.
+
+The operation on the character amounts to putting independent phases on the reflections selected by the permutation. Denote by $f_N$ the number of fixed points of a uniform permutation of $N$ letters. For a sign word $\eta=(\eta_1,\ldots,\eta_k)$ we write $\chi^\eta$ for the ordered product of $\chi$ and $\chi^*$ prescribed by the word. A partition of its positions is balanced if the signs sum to zero on every block.
+
+\begin{prop}\label{law}
+For the balanced lift of a symmetric $\Delta$, the main character of $K_N^\Gamma$ has the $*$-distribution of
+\[
+ z_1s_1+\ldots+z_{f_N}s_{f_N},
+\]
+where the independent uniform phases $z_i$ and $f_N$ are independent of each other and of the group algebra of $\Delta$ with its canonical trace. In particular
+\[
+ h(\chi^\eta)=
+ \#\{\pi\in P(k)\mid \#\pi\leq N,\ \pi\text{ balanced},\ s_\pi=1\text{ in }\Delta\},
+\]
+where $s_\pi$ is read by giving distinct generators to distinct blocks.
+\end{prop}
+\begin{proof}
+The Haar state of the semidirect product is the product of the group trace and uniform measure. Indeed on a monomial $g\otimes\delta_\sigma$ its coproduct is
+\[
+ \sum_{\tau\in S_N}(g\otimes\delta_\tau)\otimes
+              (\tau^{-1}(g)\otimes\delta_{\tau^{-1}\sigma}).
+\]
+Integrating on either side gives the invariance formula. The group trace on $\Gamma$ is the restriction of the product trace for $\mathbb Z^N\times\Delta$, giving the independent phases. For a fixed permutation the diagonal sum uses its fixed points, and symmetry gives the model stated above.
+
+Expanding a moment, integration over the phases imposes balance on every block of equal indices. The remaining group trace gives the test $s_\pi=1$. For $b$ blocks the expected number of injective labelings by fixed points is $1$ for $b\leq N$, since each ordered tuple of $b$ different indices is fixed with probability $(N-b)!/N!$.
+\end{proof}
+
+For the crossing distance examples the formula stabilizes in each degree $k$ as soon as $N\geq k/2$, because every block has at least 2 legs and the defining tests on an already available set of letters are independent of $N$. The limit is given by the same sum with a Poisson variable of parameter $1$, as follows also by using its factorial moments.
+
+A useful consequence is that lifting preserves the first degree at which the character laws of comparable reflection groups differ, provided that we look at all the colorings.
+
+\begin{prop}\label{first}
+Let $\Delta_1\to\Delta_2$ be a proper marked quotient between symmetric reflection groups on $N$ letters. The first different moment of the $2$ real characters and the first different $*$-moment of the $2$ lifted characters have the same degree $k$. In this degree the difference, in the order second minus first, for $(\chi+\chi^*)^k$ is
+\[
+ \sum_{\pi}\ \prod_{B\in\pi}\binom{|B|}{|B|/2},
+\]
+summed over the new real partitions with at most $N$ blocks.
+\end{prop}
+\begin{proof}
+The real moment formula of \cite{crossing} is the formula of Proposition~\ref{law} without the balance condition. A proper quotient adds a relation, and hence a partition, with no losses. Every new partition has even blocks by the commuting signs, so each admits a balanced coloring. Summing over the colorings gives the formula.
+\end{proof}
+
+For the path we can see the dependence on the order of the signs quite explicitly. Denote by $\delta$ the difference of the Haar evaluations for $K_N^{D_*'}$ and $K_N^{\{0\}'}$, in this order. The second partner comes from the free cube.
+
+\begin{thm}\label{path}
+For $N\geq3$ the $2$ lifted character laws agree through degree $29$. In degree $30$ we have
+\[
+ \begin{split}
+ \delta\big((\chi\chi^*)^{15}\big)&=10,\\
+ \delta\big(\chi^{15}(\chi^*)^{15}\big)&=6,\\
+ \delta\big((\chi+\chi^*)^{30}\big)&=160\,030\,080
+ \end{split}
+\]
+for the path and the free cube.
+\end{thm}
+\begin{proof}
+We use \cite{crossing}, in particular for $N\geq4$ the exclusion of reduced relators of length at most $30$ on $4$ or more letters. The first new partitions are the $10$ rotations, up to relabeling, of
+\[
+ w=u\,\sigma(u)\,\sigma^2(u),\qquad
+ u=abacababcb,\qquad \sigma=(a\,c\,b).
+\]
+They all use exactly $3$ blocks, so they occur already at $N=3$. Each letter occurs $5$ times on each parity, giving the first formula. For the second, count the letters in the first $15$ positions after shifting by $j$ places. The counts in the order $a,b,c$ are
+\[
+ \begin{array}{c|ccc}
+ j&0,1,4,5,6,9&2,3&7,8\\[2pt]\hline
+ \text{counts}&(5,5,5)&(5,4,6)&(4,5,6)
+ \end{array}
+\]
+by reading the word above. Thus $6$ rotations contribute. Finally Proposition~\ref{first} gives $10\binom{10}{5}^3$, as claimed.
+\end{proof}
+
+For $N=3$ the accompanying program \texttt{relators.py} checks the $60$ reduced relators of length $30$, the $10$ partitions and the $3$ moment differences. In particular the extra abelian factor keeps all the first relations visible, and distinguishes some of their colorings even at the first possible degree.
+
+\section{Isometries of the pairing tori}
+
+We return to the tori $T_\Lambda$ of Section 4. We know the isometries of the corresponding spheres. To compute the isometries of the tori themselves we will use the integer line in $2$ ways, first to describe the substitutions on the generators, then to contract the pairing tensors. We retain the notation of Proposition~\ref{toruspresentation}.
+
+In fact even the first column space contains the whole sphere with central radii. To see this, restrict the action to the diagonal torus on the first leg and to the positive orthant $\Omega_N$ of the classical sphere on the second. This gives
+\[
+ C(S_{\min})\to C^*(\Lambda)\otimes C(\Omega_N),\qquad
+ u_{i1}\to g_i\otimes r_i .
+\]
+By Theorem~\ref{minrad} the image is $C(S_\Lambda)$. Thus we have
+\[
+ T_\Lambda\subset S_\Lambda\subset S_{\min}\subset S_{\mathcal C},
+\]
+and all $3$ spheres have the same standard torus. This description of $S_\Lambda$ as the orbit of $\Omega_N$ under $T_\Lambda$ holds for any sphere containing the classical sphere and admitting the diagonal action of $T_\Lambda$.
+
+Denote by $\widetilde K_N=G^+(T_{F_N})$ the group of Proposition~\ref{torusrows}. For its fundamental matrix $u$ or any quotient thereof we use the normalization and translates
+\[
+ z=\sum_a u_{1a},\qquad w_{ia}=u_{ia}z^*,\qquad
+ w_{ia,h}=z^h w_{ia} z^{-h}.
+\]
+Thus $z$ is unitary, each matrix $w_h$ is biunitary with partial isometry entries and magic initial and final projections, and $\sum_a w_{1a,h}=1$. In fact $w_{1a}=p_{1a}$. Write $A_h$ for the unital $C^*$-algebra generated by the entries of $w_h$.
+
+For instance, take $w$ to be the permutation matrix of a transposition on a projection $p$ and the identity on $1-p$, in dimension $2$. We then have
+\[
+ u=\begin{pmatrix}1-p&p\\p&1-p\end{pmatrix}
+ \begin{pmatrix}z&0\\0&z\end{pmatrix},
+ \qquad
+ w_h=\begin{pmatrix}1-p_h&p_h\\ p_h&1-p_h\end{pmatrix},
+ \qquad p_h=z^hpz^{-h}.
+\]
+The commutation between $A_h$ and $A_l$ in this example is just that between the projections $p_h,p_l$. In general we will detect it by comparing products with different column indices.
+
+In fact we can compute the entire algebra at a given height in dimension $2$. Put $p=w_{12}$ and let $v$ be the sum of the second row of $w$. The initial and final projections of the first row are $1-p,p$, so those of the second row are $p,1-p$. Hence
+\[
+ w=\begin{pmatrix}1-p&p\\ pv&(1-p)v\end{pmatrix},\qquad
+ v^*v=vv^*=1,\qquad pv=vp.
+\]
+Conversely any such $p,v$ give a matrix $w$ with the required properties. In particular at the free torus we have $A_0=C(S_2\times\mathbb T)$, since $z$ can be taken to be $1$. Thus in dimension $2$ a single height is always classical, even when no commutations are imposed. The isometries of the torus, just like the torus itself, cannot distinguish the $2$ choices at distance zero.
+
+For $N\geq3$ even the quotient of $A_0$ obtained by requiring a diagonal matrix at the free torus can be noncommutative. Indeed we can take
+\[
+ w=\operatorname{diag}(1,v_2,\ldots,v_N)
+\]
+with $v_2,\ldots,v_N$ free unitaries. These diagonal examples will also allow us to distinguish the distances on passing to the normal part of the isometry group.
+
+\begin{lem}\label{coeffspan}
+For $N\geq2$, $A_h$ is generated by either of the $2$ lists
+\[
+ w_{ia,h}^* w_{jb,h}\quad(a\ne b),\qquad
+ w_{ia,h} w_{jb,h}^*\quad(a\ne b),
+\]
+with all row indices allowed.
+\end{lem}
+\begin{proof}
+Suppress $h$. For $b\ne a$ we have
+\[
+ w_{ia}^*w_{ja}=\sum_k (w_{ia}^*w_{kb})(w_{kb}^*w_{ja}),
+ \qquad
+ w_{ia}w_{ja}^*=\sum_k(w_{ia}w_{kb}^*)(w_{kb}w_{ja}^*).
+\]
+Thus the same-column products are available too. Now sum over the column of the first row in $w_{1b}^*w_{ia}$ or $w_{ia}w_{1b}^*$.
+\end{proof}
+
+For the action on the torus put $Y_i=\sum_b u_{ib}\otimes g_b$, $Z=z\otimes a$ and
+\[
+ W_{i,h}=\sum_b w_{ib,h}\otimes a_{b,h},\qquad
+ Y_i=W_{i,0}Z.
+\]
+Each $W_{i,h}$ is unitary by row orthogonality and $Z$ implements the shift on the 2 legs simultaneously.
+
+We need not have $W_{1,h}=1$. This is important because the generator which shifts the heights in the action is $Y_1$, whereas the common shift in this formula is $Z$. We deal first with a single height.
+
+\begin{lem}\label{zerodist}
+Suppose $N\geq2$ and distance zero is allowed. If $u$ acts on $T_\Lambda$ then $A_0$ is commutative and
+\[
+ p_{ib}B=Bq_{ib}
+\]
+for every entry $B$ of $u$.
+\end{lem}
+\begin{proof}
+We have $Y_iY_j^*Y_k=Y_kY_j^*Y_i$, since the $g_i g_1^{-1}$ commute. For $b\ne c$ the weight $2e_b-e_c$ gives
+\[
+ u_{ib}u_{jc}^*u_{kb}=u_{kb}u_{jc}^*u_{ib}.
+\]
+For $i\ne k$ both sides vanish by orthogonality of their ranges. This vanishing holds for $b=c$ too, by the column relations. Multiply on the left by $u_{ib}^*$ and on the right by $u_{kb}^*$, and take adjoints. We get $p_{kb}Bq_{ib}=0$ for every entry $B$ and $k\ne i$. Summing gives $p_{ib}B=Bq_{ib}$. Thus the $p$ commute with all $BC^*$ and with each other. With $v_i=\sum_b u_{ib}$ we have
+\[
+ w_{ib}=p_{ib}v_i v_1^*.
+\]
+The $v_i$ satisfy the torus relations by evaluation at the trivial character. Hence the $v_i v_1^*$ commute with each other, and $A_0$ is commutative.
+\end{proof}
+
+To compare $2$ different heights, observe that for any $r\geq1$ we have
+\[
+ Y_1^r=W_{1,0}W_{1,1}\ldots W_{1,r-1}Z^r.
+\]
+We have to remove the intervening factors without assuming that all of them commute. For example, take $D=3\mathbb N_0$ and compare the heights $-1,4$. At the intermediate heights we have the following distances.
+\[
+ \begin{array}{c|cccc}
+ h&0&1&2&3\\ \hline
+ h+1&1&2&3&4\\
+ 4-h&4&3&2&1
+ \end{array}
+\]
+The only factor which cannot pass through the right endpoint is at height $1$. It can pass the factor at $0$, and also the left endpoint. Thus the product can be put in the order
+\[
+ W_{1,1}\,W_{1,0}\,W_{1,2}\,W_{1,3}
+\]
+with the first factor commuting with the left endpoint and the last $3$ commuting with the right endpoint. All the exchanges we have made involve distances smaller than $5$. The same procedure works in general by additivity of the forbidden distances.
+
+\begin{prop}\label{heightq}
+For $N\geq2$, inside $\widetilde K_N$, the condition of acting on $T_\Lambda$ is equivalent to the following relations.
+\begin{enumerate}
+\item For $\mathcal I_D$ the algebras $A_h,A_l$ commute elementwise whenever $|h-l|\notin D$, including $h=l$ when $0\notin D$.
+\item For $\mathcal S_d$ the algebras commute elementwise for all $h,l$, and $w_{h+d}=w_h$.
+\end{enumerate}
+These conditions apply to individual substitutions as well.
+\end{prop}
+\begin{proof}
+Sufficiency follows by reading a labeled pairing in the $Y_i$. Move $Z$ to the right, and cancel the innermost strings as in Proposition~\ref{toruspresentation}, now with $W_{i,h}$ in place of $a_{i,h}$. For necessity we already have the assertion at distance zero by Lemma~\ref{zerodist}.
+
+Take a positive allowed distance $k$, assuming commutation at all smaller positive allowed distances. We use the heights $-1$ and $k-1$. In $\Lambda$ the elements $g_i^{-1}g_j$ and $a^{k-1}g_sg_t^{-1}a^{1-k}$ commute. Applying the action gives
+\[
+ [W_{i,-1}^*W_{j,-1},\ L W_{s,k-1}W_{t,k-1}^* L^*]=0,
+ \qquad L=W_{1,0}\ldots W_{1,k-2}.
+\]
+For $k=1$ the intervening product is empty. In general mark a height $h$ of $L$ by $P$ if $k-1-h$ is allowed, and by $Q$ otherwise. We can put all the $Q$ factors first and the $P$ factors last, keeping the order within each class. Indeed if $h<l$ have types $P,Q$ respectively, the difference $l-h$ must be allowed, since otherwise additivity would forbid $k-1-h$. Thus the exchange uses only shorter commutations. The $P$ factors now cancel against their adjoints across the terminal product. The $Q$ factors commute with the initial product, since $(h+1)+(k-1-h)=k$ is allowed. Removing these factors gives
+\[
+ [W_{i,-1}^*W_{j,-1},W_{s,k-1}W_{t,k-1}^*]=0.
+\]
+In the group algebra the terms with distinct columns on both sides have labels
+\[
+ a_{b,-1}^{-1}a_{c,-1}\,a_{f,k-1}a_{l,k-1}^{-1}
+ \qquad(b\ne c,\ f\ne l).
+\]
+Abelianization of the group of translates separates these pairs whenever the $2$ heights are distinct in the height group. In the case $\mathcal I_D$ we can therefore read off the commutation of the 2 lists in Lemma~\ref{coeffspan}, giving the induction step.
+
+Finally in the cyclic case perform the induction only for $1\leq k<d$, so the 2 heights used are still distinct modulo $d$. It remains to compare heights $0,d$. Applying the action to the periodicity relation gives
+\[
+ L W_{i,d}W_{1,d}^* L^*= W_{i,0}W_{1,0}^*,\qquad
+ L=W_{1,0}\ldots W_{1,d-1}.
+\]
+The factors of $L$ commute with the right hand side, so the 2 products without $L$ are equal. The same holds with any $j$ in place of the second index $1$, by multiplying by the adjoint of the formula for $j$. Reading coefficients with different columns gives equality of the second lists in Lemma~\ref{coeffspan} at $0,d$. The reconstruction there gives $w_d=w_0$. This includes $d=1$ and completes the proof.
+\end{proof}
+
+In particular the height algebra at one vertex can be noncommutative, and the translates need only commute at the prescribed distances. This description gives an explicit presentation of the quantum isometry group. We next identify it inside the original unitary group.
+
+We show that the same relations between the $A_h$ arise by asking for the preservation of the pairing tensors. We use matrices of operators throughout. For a pairing $\pi$ let $\delta_\pi(I)$ be $1$ when the indices of $I$ agree along each string and $0$ otherwise. On replacing $u$ by $wz$ and moving all powers of $z$ to the right, the fixed vector equation becomes
+\[
+ \sum_J\delta_\pi(J)\,
+     w_{i_1j_1,h_1}^{\eta_1}\ldots w_{i_rj_r,h_r}^{\eta_r}
+       =\delta_\pi(I)1,
+\]
+where $\eta$ is the sign row and $h_b$ is the height of step $b$. There is no final power of $z$ since the walk is closed.
+
+Here is the contraction we will use, in an example with $D=3\mathbb N_0$ and $k=4$. We go up and down twice. At the $4$ visits to an edge we can match within each excursion, denoted $P$, or across the excursions, denoted $Q$. The heights are written below the legs.
+\begin{center}
+\begin{tikzpicture}[x=.60cm,y=.73cm,line width=.85pt,font=\small]
+\foreach \x/\y/\h in {0/9/2.5,10/19/2.5,2/7/1.53,12/17/1.53,3/6/.93,13/16/.93}
+ \draw[blue!65!black] (\x,0)--(\x,\h)--(\y,\h)--(\y,0);
+\foreach \x/\y/\h in {1/18/3.2,8/11/.6,4/15/2.06,5/14/1.2}
+ \draw[magenta!80!black,preaction={draw=white,line width=3pt}] (\x,0)--(\x,\h)--(\y,\h)--(\y,0);
+\foreach \x/\h in {0/0,1/1,2/2,3/3,4/4,5/4,6/3,7/2,8/1,9/0,10/0,11/1,12/2,13/3,14/4,15/4,16/3,17/2,18/1,19/0}
+ \node[below=2pt] at (\x,0) {$\h$};
+\foreach \x in {0,...,4,10,...,14} \draw[fill=white] (\x,0) circle (2.15pt);
+\foreach \x in {5,...,9,15,...,19} \fill (\x,0) circle (2.15pt);
+\end{tikzpicture}
+\end{center}
+The blue pairs at $2,3$ contract across the turn at $4$. The magenta pairs at $1$ contract across the turn at $0$. Only the crossing of the extreme levels remains. The construction of the pairing is from \cite{crossing}.
+
+A cyclic rotation of the equation, carrying along the assigned matrices, is legitimate. In fact if the first matrix is $M$ and the partner of the first leg has row index $b$, the equation reads $\sum_j M_{ij}B_j=\delta_{ib}c$ with $c$ scalar. Hence $B_j=M_{bj}^*c$ and $\sum_j B_jM_{ij}=\delta_{ib}c$ by biunitarity.
+
+Here is the crossing which remains after contraction, with the column indices indicated. The rotation starts just before the last step of the first ascent.
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=.75cm,line width=.85pt,font=\small]
+\foreach \x/\y/\h in {0/5/2.6,1/4/1.94}
+ \draw[magenta!80!black] (\x,0)--(\x,\h)--(\y,\h)--(\y,0);
+\foreach \x/\y/\h in {2/7/1.3,3/6/.65}
+ \draw[blue!65!black,preaction={draw=white,line width=3pt}] (\x,0)--(\x,\h)--(\y,\h)--(\y,0);
+\foreach \x/\a in {0/j_1,1/j_2,2/k_1,3/k_2,4/j_2,5/j_1,6/k_2,7/k_1}
+ \node[below=2pt] at (\x,0) {$\a$};
+\foreach \x in {0,3,4,7} \draw[fill=white] (\x,0) circle (2.15pt);
+\foreach \x in {1,2,5,6} \fill (\x,0) circle (2.15pt);
+\end{tikzpicture}
+\end{center}
+We write $J^{rev}$ for a pair of indices in the reverse order.
+
+\begin{lem}\label{fourpair}
+Take $A=w_0$ and $B=w_k$. The pairing equation on the $8$ legs
+\[
+ B,\bar B,\bar A,A,B,\bar B,\bar A,A
+\]
+with successive column pairs $J,K,J^{rev},K^{rev}$ implies commutation of the entries of $B\otimes\bar B$ with those of $\bar A\otimes A$.
+\end{lem}
+\begin{proof}
+Write the matrices in the order
+\[
+ \underbrace{B\ \bar B}_{T}\quad
+ \underbrace{\bar A\ A}_{M}\quad
+ \underbrace{B\ \bar B}_{T}\quad
+ \underbrace{\bar A\ A}_{M},\qquad A=w_0,\quad B=w_k.
+\]
+Here $T=B\otimes\bar B$ and $M=\bar A\otimes A$ are unitary tensor product matrices, with the factors multiplied in the indicated order. The column pairs are $J,K,J^{rev},K^{rev}$. Reversing the row pairs on the last $2$ factors as well, we get
+\[
+ \sum_{J,K}T_{iJ}M_{lK}T_{jJ}^*M_{mK}^*=\delta_{ij}\delta_{lm}.
+\]
+In leg notation this is $T_{13} M_{23} T_{13}^* M_{23}^*=1$, with the coefficient algebra in the third leg. Hence the entries of $T$ commute with those of $M$.
+\end{proof}
+
+We apply this to the $2$ extreme heights. The intermediate heights can be removed using just the commutations already obtained at shorter distances.
+
+\begin{lem}\label{crossheight}
+If these equations hold for all pairings in $\mathcal I_D$, then $[A_0,A_k]=0$ for every $k\notin D$, including $k=0$ when allowed.
+\end{lem}
+\begin{proof}
+At zero use the alternating row of length $6$ with pairs $(1,4),(2,5),(3,6)$. The equation gives $AB^*C=CB^*A$ for entries of $w_0$. Indeed the pairing is the outside flip on the first $3$ legs after bending back the last $3$ legs, which amounts to multiplying by the inverse of $w_0\otimes\bar w_0\otimes w_0$. Summing $B$ along the first row gives commutation, hence also commutation with adjoints by unitarity.
+
+For $k>0$ use induction on the allowed distances. Take the walk $(+^{k+1}-^{k+1})^2$ of \cite{crossing}. Match the $4$ visits at height $h$ by $Q=(14)(23)$ if $k-h\in D\cup\{0\}$, and by $P=(12)(34)$ otherwise. Only a lower $P$ and a higher $Q$ cross, at an allowed distance by additivity.
+
+On each ascent put the intermediate $Q$ levels before the intermediate $P$ levels, and on each descent use the reverse order. Every exchange is between crossing levels at a smaller distance, so the entries commute by induction. Now the intermediate $P$ levels close around the visits to $k$, and commute with these visits. Their column sums contract by unitarity, from the inside out. The intermediate $Q$ levels close around the visits to $0$, using a rotation for the outermost turn, and contract in the same way. These contractions give Kronecker symbols on the rows, which we can take equal to $1$ by choosing matching row labels.
+
+Starting one step before the upper turn, the surviving legs are exactly those of Lemma~\ref{fourpair}, the $2$ matches at $k$ having type $Q$ and those at $0$ having type $P$. The conclusion follows from that lemma and Lemma~\ref{coeffspan}.
+\end{proof}
+
+The same argument applies to $\mathcal S_d$ since it contains $\mathcal I_\emptyset$.
+
+We can now prove Theorem D from the introduction.
+
+\begin{thm}\label{pairiso}
+For every Mang--Weber group $G=U_N^D,U_N^{(d)}$, with diagonal torus $T_\Lambda$, the affine unitary quantum isometry group is
+\[
+ G^+(T_\Lambda)=G\cap\widetilde K_N .
+\]
+For $G\ne U_N^+$ its normal part $G^+(T_\Lambda)\cap K_N^+$ is $K_N^\Lambda$. For $G=U_N^+$ this part is $K_N^+$.
+\end{thm}
+\begin{proof}
+We may assume $N\geq2$, the assertion for one coordinate being immediate. In the case $\mathcal I_D$, Lemma~\ref{crossheight} and translation give all the conditions of Proposition~\ref{heightq} on $G\cap\widetilde K_N$. For $\mathcal S_d$ we already have commutation of all translates. Use the pairing with interchanged matches at $0,d$ from Proposition~\ref{toruspresentation}. Contracting the intermediate matches gives
+\[
+ (w_0 w_d^*)_{ik}(w_d w_0^*)_{jl}=\delta_{ik}\delta_{jl}.
+\]
+Thus $w_0 w_d^*$ is a scalar matrix with unitary scalar in the coefficient algebra, as seen also by evaluation at characters of the commutative algebra of translates. Since both first rows sum to $1$, the scalar is $1$. This proves periodicity.
+
+Conversely, under the conditions of Proposition~\ref{heightq}, remove an innermost string in the tensor equation. The matrices at its ends are the same up to conjugation, and the intervening factors commute with both ends because their strings cross it. Summation gives a Kronecker symbol. Continuing with the remaining strings proves the fixed vector equation. This proves equality.
+
+Now suppose $p=q$. If zero is allowed, Lemma~\ref{zerodist} gives centrality. Otherwise, outside the free case, $1$ is allowed by additivity. Then $[A_{-1},A_0]=0$ and
+\[
+ p_{ij}=w_{ij}w_{ij}^*\in A_0,\qquad
+ q_{ij}=z^*w_{ij}^*w_{ij}z\in A_{-1}.
+\]
+Thus $p_{ij}$ commutes with $A_0$, so $w_{ij}^*w_{ij}\leq p_{ij}$, with equality by summation. Hence $z$ commutes with $p_{ij}$ too. Apply Proposition~\ref{central}, and Proposition~\ref{torusrows} in the free case.
+\end{proof}
+
+We give some consequences. In the first one the universal presentation has a particularly simple form. Let $B_N$ be the universal algebra of a biunitary of partial isometries with magic initial and final projections and with first row summing to $1$. Denote its commutative quotient by $B_N^{ab}=C(S_N\times\mathbb T^{N-1})$, using the permutation and the phases of the last $N-1$ rows.
+
+\begin{cor}\label{graph}
+For $\mathcal I_D$ we have
+\[
+ C(G^+(T_\Lambda))=\left(\mathop{*}_{h\in\mathbb Z}^{D} B\right)\rtimes\mathbb Z,
+ \qquad
+ B=\begin{cases} B_N&0\in D,\\ B_N^{ab}&0\notin D,\end{cases}
+\]
+where the full free product has the additional commutations between different copies at distances outside $D$, and the action is the shift. For $\mathcal S_d$ the answer is $C((S_N\times\mathbb T^{N-1})^d)\rtimes\mathbb Z$ with the cyclic shift.
+\end{cor}
+\begin{proof}
+Proposition~\ref{heightq} gives the morphism from the indicated crossed product, sending the implementing unitary to $z$. Conversely use the matrix $w_0$ in the copy at zero and the implementing unitary $z$. The matrix $w_0 z$ satisfies all the required relations and has first row sum $z$, so these constructions are inverse.
+\end{proof}
+
+Thus independent permutations really can occur at the successive heights. For example, on the line one can take a different permutation at every integer and put all phases equal to $1$.
+
+\begin{cor}
+For $N\geq2$ the inclusion $K_N^\Lambda\subset G^+(T_\Lambda)$ is strict for every $\mathcal I_D$ and for $\mathcal S_d$ with $d\geq2$.
+\end{cor}
+\begin{proof}
+Use the quotient in which the copies at different heights commute and are classical permutation matrices. In the crossed product the projections $p_{ij},q_{ij}$ are now the permutation coordinates at heights $0,-1$. These are different for some $i,j$ since the heights are distinct, also modulo $d$ for $d\geq2$.
+\end{proof}
+
+There is a common example in the 2 computations, which explains the occurrence of $2$ permutations in Theorem~\ref{balanced}.
+
+\begin{prop}\label{twocycle}
+The diagonal torus of $U_N^{(2)}$ is the balanced lift of the half-commutative cube $\widehat{\mathbb Z}_2^{\circ N}$. In particular, if $\Gamma$ denotes this lift,
+\[
+ G^+(T_\Gamma)=U_N^{(2)}\cap\widetilde K_N,\qquad
+ K_N^\Gamma=U_N^{(2)}\cap K_N^+
+\]
+for $N\geq2$.
+\end{prop}
+\begin{proof}
+A positive step in an odd position and a negative step in an even position both have height zero modulo $2$. The other $2$ possibilities have height $1$ modulo $2$. By Proposition~\ref{toruspresentation} a word vanishes precisely when its total exponent is zero and each index other than $1$ is balanced at each of these heights. The same then holds for index $1$, since a closed walk traverses each edge equally often in either direction. This is exactly Lemma~\ref{halfgroup}. Now use Theorem~\ref{pairiso}.
+\end{proof}
+
+For $N\geq3$ even the normal part detects $D$. Take its diagonal torus and test $[a_{2,0},a_{3,k}]=1$ for $k\geq0$. By Proposition~\ref{toruspresentation} this holds exactly for $k\notin D$, using retraction onto these generators as in \cite{crossing}.
+
+For a pairing torus other than the free and classical ones we have the following picture.
+\begin{center}
+\begin{tikzpicture}[x=4.4cm,y=1.36cm,>=stealth]
+ \node (t) at (0,0) {$T_\Lambda$};
+ \node (s) at (1,0) {$S_\Lambda$};
+ \node (y) at (2,0) {$S_{\mathcal C}$};
+ \node (a) at (0,1) {$G_\mathcal C\cap\widetilde K_N$};
+ \node (b) at (1,1) {$K_N^\Lambda$};
+ \node (c) at (2,1) {$G_\mathcal C$};
+ \foreach \x/\y in {t/a,s/b,y/c} \draw[->,magenta!80!black] (\x)--node[right,black,font=\small] {$G^+$}(\y);
+ \foreach \x/\y in {t/s,s/y,b/a,b/c} \draw[->,blue!60!black] (\x)--(\y);
+\end{tikzpicture}
+\end{center}
+All horizontal arrows are inclusions. Central variation of the radii loses the isometries with nonnormal entries. Passing to the pairing sphere restores them, along with the action of $U_N$.
+
+\section{Integer diamond spheres}
+
+We return to the path equations of Section 3, which account for the remaining reflection families of \cite{pure}. Here the diagonal group is always $F_N$, and so varying the group in the construction of Section 2 will no longer do. We will vary instead the commutation relations between the absolute squares and their successive conjugates.
+
+For a normal element $x$ we put $x^{-m}=(x^*)^m$ for $m>0$. This convention will be used for coordinates and for matrix entries. For a finite word $w=(m_1,\ldots,m_r)$ of nonzero integers write
+\[
+ x_I^w=x_{i_1}^{m_1}\ldots x_{i_r}^{m_r},\qquad
+ u_{IJ}^w=u_{i_1j_1}^{m_1}\ldots u_{i_rj_r}^{m_r}.
+\]
+Both products are $1$ for the empty word $\varepsilon$. The relevant word operations come from Mang's classification in the alternating case \cite{mang} and its normal counterpart in \cite{pure}, extending the diamonds of Raum and Weber \cite{rw}.
+
+\begin{defn}\label{admissible}
+A set $L$ of such words is admissible if it is closed under the following operations whenever they apply.
+\begin{enumerate}
+\item Reverse the order and change all signs simultaneously.
+\item Delete the first or the last letter.
+\item Add neighboring letters, deleting both when the sum is zero.
+\end{enumerate}
+We allow $L=\emptyset$. Every other admissible set contains $\varepsilon$.
+\end{defn}
+
+For example, adjoining $(1,2,4)$ forces $(3,4)$ and $(1,6)$, but does not force $(1,4)$. On a path the first operation changes the direction of travel, the second shortens the path and the third puts 2 successive steps on the same line.
+
+\begin{defn}\label{diamonds}
+For an admissible set $L$ let $S_L\subset S^{N-1}_{\mathbb C,+}$ be given by normal coordinates and by the relations
+\[
+ [t_c,x_I^w t_b(x_I^w)^*]=0,\qquad t_c=x_c x_c^*,
+\]
+for all $w\in L$ and all $I,b,c$. Let $G(L)_N\subset K_N^+$ be given by the relations
+\[
+ R_w:\qquad [p_{cn},u_{IJ}^w p_{bm}(u_{IJ}^w)^*]=0
+\]
+for all $w\in L$ and all $I,J,b,c,m,n$.
+\end{defn}
+
+By Lemma~\ref{rev} and Proposition~\ref{merge}, taking all the paths valid on a normal sphere gives an admissible set. Conversely, for admissible $L$ all consecutive parts are included, so the equations for $S_L$ are exactly the path equations of Definition~\ref{tests}. We use here the presentation of $G(L)_N$ in \cite{pure}. For instance $S_{\emptyset}$ is the sphere with normal coordinates, $S_{\{\varepsilon\}}$ adds commutation of their absolute squares, and the next relations, for $(1),(-1)$, are
+\[
+ [t_c,x_a t_b x_a^*]=[t_c,x_a^*t_b x_a]=0.
+\]
+There is no assumption that $L$ contains all the words up to a given length. The 2 letters in $(2,-1)$ give for example the following trip from $t_c$ to $t_b$ and back.
+\begin{center}
+\begin{tikzpicture}[x=1.84cm,y=.9cm,>=stealth,font=\small]
+\foreach \x in {0,1,2,3} \fill (\x,0) circle (1.8pt);
+\foreach \x/\y/\a/\b in {0/1/x_i/x_i^*,1/2/x_i/x_i^*,2/3/x_j^*/x_j}
+{
+\draw[->,blue!70!black,thick] (\x,.08) to[bend left=40] node[above] {$\a$} (\y,.08);
+\draw[->,magenta!75!black,thick] (\y,-.08) to[bend left=40] node[below] {$\b$} (\x,-.08);
+}
+\node[left=3pt] at (0,0) {$t_c$};\node[right=3pt] at (3,0) {$t_b$};
+\end{tikzpicture}
+\end{center}
+The outward product is $x_i^2 x_j^*$, and the return product is $x_j(x_i^*)^2$. The group relations allow every occurrence of a coordinate in this picture to be replaced by a matrix entry, keeping the same entry throughout each run and on its return.
+
+\begin{prop}\label{same}
+For every $L$ the classical version of $S_L$ is $S^{N-1}_{\mathbb C}$, its standard torus is $T_{F_N}$, and
+\[
+ K_N^{F_N}\subset G^+(S_L)\subset K_N^+.
+\]
+The diagonal torus of $G^+(S_L)$ is free.
+\end{prop}
+\begin{proof}
+Every point of the classical sphere satisfies the relations, and so do the models $x_i=r_i g_i$ with free unitaries $g_i$, since the middle product with its return is scalar. Setting all $t_i=1/N$ therefore gives precisely the free torus. The upper bound follows from Lemma~\ref{normal}. For the lower bound substitute $x_i\to g_i\otimes x_{\sigma^{-1}(i)}$ in each permutation corner. The group factors in the middle product cancel and the relations are preserved. In particular every free diagonal matrix acts.
+\end{proof}
+
+We start the computation with the empty word. This step for the real spheres requires a degree $4$ calculation in \cite{cubes}. Here normality has already given us the partial isometries.
+
+\begin{prop}\label{empty}
+If $\varepsilon\in L$ the supports of $G^+(S_L)$ commute.
+\end{prop}
+\begin{proof}
+In the relation $[X_cX_c^*,X_bX_b^*]=0$ set $t_j=r_j^2$ using the free models. Taking just $2$ nonzero radii, at $n\ne m$, gives
+\[
+ [p_{cn},p_{bm}]+[p_{cm},p_{bn}]=0.
+\]
+We can take $b\ne c$. Left multiplication by $p_{cn}$ kills both terms of the second commutator. Hence $p_{cn}p_{bm}=p_{cn}p_{bm}p_{cn}$, which gives commutation by taking adjoints.
+\end{proof}
+
+We explain the induction needed to deal with a word $w$ of length $r\geq1$. We work inside $K_N^+$ and assume $R_v$ for all shorter words $v\in L$. This includes every proper consecutive subword of $w$ and its inverse, where inversion reverses the order and changes the signs.
+
+Write $W(Z)=ZZ^*$. A product $Z$ of powers of entries along a consecutive subword of $w$ is a partial isometry. Indeed, in forming such a product from the right, the support of the new entry has to commute with the range projection of the product already formed. For a product of length $s$ this commutation uses only its first $s-1$ letters, since its last factor times its adjoint is just a support. This proves the assertion by induction, using the elementary fact that $AB$ is a partial isometry when $A,B$ are partial isometries with $[A^*A,BB^*]=0$.
+
+\begin{lem}\label{expand}
+For $w\in L$ of length $r\geq1$, under the shorter relations, put $U_J=u_{IJ}^w$ for fixed $I$. If $X_i=\sum_j u_{ij}\otimes x_j$, then
+\[
+ X_I^w X_bX_b^*(X_I^w)^*
+ =\sum_{J,m} U_J p_{bm}U_J^*\otimes x_J^w t_m(x_J^w)^*
+\]
+for all $I,b$, where the powers on the left use the same signed convention.
+\end{lem}
+\begin{proof}
+Row orthogonality gives $X_a^d=\sum_j u_{aj}^d\otimes x_j^d$ for any nonzero integer $d$, and $X_bX_b^*=\sum_m p_{bm}\otimes t_m$. Expand the conjugations beginning at the middle. At each step the coefficient in the first leg is of the form $V p_{bm}V^*$ for the suffix already used. It commutes with the supports of the next row by the shorter relation for that suffix. Distinct columns therefore give zero cross terms. This proves the formula.
+\end{proof}
+
+In particular $G(L)_N$ acts on $S_L$, by using $R_w$ together with the corresponding relation on $S_L$ in this expansion, including the immediate expansion for $\varepsilon$. For the converse fix $I,b,c$ and write
+\[
+ C_{Jmn}=[U_J p_{bm}U_J^*,p_{cn}].
+\]
+The action condition for the word $w$ now reads
+\[
+ \sum_{J,m,n}C_{Jmn}\otimes x_J^w t_m(x_J^w)^* t_n=0.
+\]
+Our problem is to separate the coefficients. First we remove the terms where a path can be shortened.
+
+\begin{lem}\label{short}
+With the above hypotheses we have $\sum_m C_{Jmn}=0$. Also $C_{Jmn}=0$ whenever the string $j_1,\ldots,j_r,m$ has $2$ equal neighbors.
+\end{lem}
+\begin{proof}
+The sum is $[W(U_J),p_{cn}]$, which vanishes by the prefix relation of length $r-1$. If adjacent equal columns have different rows, the product vanishes. At the final position, with equal rows too, we have
+\[
+ u_{bm}^{d}p_{bm}(u_{bm}^{d})^*=p_{bm}
+\]
+and the prefix relation applies again. At an interior pair in the same position of the matrix, the powers combine, and a nonzero sum gives the result by admissibility.
+
+For a zero sum the product of the 2 powers is a projection $p$, which cannot simply be erased. Write $U_Ju_{bm}=ZpT$, with $T$ including the final entry $u_{bm}$, and choose the entry $a$ with support $p$. Then
+\[
+ W(ZpT)=W(Za)W(ZT).
+\]
+Indeed $p$ commutes with $TT^*$ by the suffix relation and with $Z^*Z$ by the inverse prefix relation, the latter being immediate for an empty prefix. As $Z$ is a partial isometry we obtain
+\[
+ ZpZ^*ZTT^*Z^*=ZpTT^*Z^*=ZpTT^*pZ^*.
+\]
+Now $W(Za)$ commutes with $p_{cn}$ by the prefix relation, and $W(ZT)$ does so by the shorter relation obtained by deleting the canceling pair. This proves the claim.
+\end{proof}
+
+Thus we only have to consider the $J$ with consecutive entries distinct. We keep the original exponent on each of these entries. In particular a step by $2$ and a step by $-2$ will have different endpoints.
+
+\section{Weighted shifts on the free group}
+
+We use a version of the tree models of \cite{cubes} in which each edge of a given color is replaced by a whole integer line. Let $a_1,\ldots,a_N$ freely generate $F_N$. We use the shifts $V_j$ on $l^2(F_N)$ specified by
+\[
+ V_j^*\delta_g=\delta_{ga_j}.
+\]
+An element $g$ of the group is written in reduced syllables, meaning maximal nonzero powers of generators. Denote the number of these powers by $l(g)$, with $l(1)=0$.
+
+\begin{lem}\label{weights}
+Let $t_j(g)>0$ be functions with $\sum_j t_j(g)=1$ and $t_j(ga_j)=t_j(g)$. Regarding them as diagonal operators, the formula
+\[
+ x_j=V_j\sqrt{t_j}
+\]
+gives a representation of every $S_L$. We can choose the $t_j(1)$ arbitrarily in the open simplex. At every other vertex the last syllable prescribes one weight, and we can split the remaining mass arbitrarily into positive weights.
+\end{lem}
+\begin{proof}
+The invariance along a line gives normality with absolute square $t_j$. Conjugation of a diagonal operator by a weighted shift produces another diagonal operator, giving all the diamond relations. To construct the weights, at $g=h a_j^d$ in reduced form set $t_j(g)=t_j(h)$. Choose the other weights as indicated. Induction on $l(g)$ gives all the line invariances, including at the point where a syllable disappears.
+\end{proof}
+
+For instance at $a_1^2a_2^{-1}$ the second weight has been prescribed at $a_1^2$, and the first and third can be varied against one another when $N=3$.
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=.88cm,>=stealth,font=\small]
+\draw[blue!65!black] (-2.5,0)--(3.6,0);
+\foreach \x in {-2,...,3} \fill[blue!65!black] (\x,0) circle (1.8pt);
+\foreach \x in {-1,1,2,3} {
+\draw[black!45] (\x,-1.47)--(\x,1.43);
+\foreach \y in {-1,1} \fill[black!55] (\x,\y) circle (1.4pt);}
+\draw[->,magenta!80!black,line width=1.35pt] (0,0)--(2,0)--(2,-.92);
+\fill[magenta!80!black] (2,-1) circle (2.4pt);
+\node[below] at (0,0) {$1$};
+\node[above right] at (2,0) {$a_1^2$};
+\node[right] at (3.45,-1) {$a_1^2a_2^{-1}$};
+\draw[->] (3.47,-1)--(2.13,-1);
+\node[left] at (-2.5,0) {$t_1$ constant};
+\end{tikzpicture}
+\end{center}
+The important distance for this construction is $2$, the number of syllables. The ordinary length of this word is $3$.
+
+\begin{prop}\label{extract}
+For a word $w\in L$ of length $r\geq1$, if $G^+(S_L)$ satisfies the shorter relations of $L$, it satisfies $R_w$.
+\end{prop}
+\begin{proof}
+We treat $N\geq3$ first, then $N=2,1$. For a reduced string $J$ put $g_0=1$ and
+\[
+ g_s=a_{j_1}^{m_1}\ldots a_{j_s}^{m_s},\qquad
+ A_J=\prod_{s=1}^r t_{j_s}(g_{s-1})^{|m_s|}.
+\]
+In the representation of Lemma~\ref{weights} the operator $(x_J^w)^*$ takes $\delta_1$ to $\sqrt{A_J}\delta_{g_r}$. This follows for both signs from invariance along the line. Evaluating the action condition of Section 9 at $\delta_1$ therefore gives
+\[
+ \sum_{J,m,n} C_{Jmn}\,A_J\, t_m(g_r)t_n(1)=0,
+\]
+where the endpoint $g_r$ depends on $J$, and only reduced strings need be kept by Lemma~\ref{short}.
+
+Distinct reduced strings give distinct endpoints of syllable length $r$. Fix one of them. The factor $A_J$ is strictly positive and uses only vertices of smaller length. We can vary the weights at this endpoint for $m,m'\ne j_r$, keeping their sum fixed, without changing any other term outside this endpoint. Changes needed at greater lengths do not enter the formula. Subtracting gives
+\[
+ \sum_n (C_{Jmn}-C_{Jm'n})t_n(1)=0.
+\]
+As the root weights were arbitrary, we get equality of the coefficients for all $m\ne j_r$, separately for each $n$. For $N=2$ no variation is needed, since there is just one $m\ne j_r$. Now $C_{Jj_rn}=0$ and $\sum_m C_{Jmn}=0$ by Lemma~\ref{short}. Thus every coefficient vanishes. For $N=1$ all supports are $1$.
+\end{proof}
+
+Notice that no bound on the exponents in terms of $N$ enters the argument. The endpoints of $a_1^m a_2^n$ are distinct for all nonzero pairs $(m,n)$, even on the tree on just $2$ generators.
+
+This identifies the isometries. It remains to recover the parameter from the sphere.
+
+\begin{prop}\label{qdiam}
+For every admissible $L$ and every $N\geq1$ we have
+\[
+ G^+(S_L)=G(L)_N,\qquad T(S_L)=\widehat{F}_N,
+\]
+where $T(S_L)$ denotes the standard torus.
+\end{prop}
+\begin{proof}
+Proposition~\ref{same} gives the torus and the initial upper bound. The expansion of Lemma~\ref{expand} gives the action of $G(L)_N$. Conversely, if $L$ is empty there is nothing more to impose. Otherwise Proposition~\ref{empty} starts the induction and Proposition~\ref{extract} proves all the required relations by induction on the number of syllables.
+\end{proof}
+
+\section{Recovering the words}
+
+It remains to see what the spaces themselves remember. We keep the shifts of Section 10 and replace the scalar weights by positive $2\times2$ matrices. We will use the 2 projections
+\[
+ P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+The idea is to vary the weights at 2 vertices, using $P$ at one vertex and $Q$ at the other. The sphere equation propagates the variations to other vertices. We must arrange for all these new pairs of vertices to remain separated by the prescribed word.
+
+For vertices $g,h$ let $\lambda(g,h)$ be the list of signed exponents in the reduced syllable form of $g^{-1}h$. The list at $g=h$ is $\varepsilon$. If a path is obtained by reading a word $v$ with an arbitrary assignment of generators to its letters, the list between any 2 of its syllable endpoints is obtained by taking a consecutive subword, adding neighbors and possibly reversing and changing signs. Indeed the only reductions needed are to combine successive powers of the same generator, erasing a zero power.
+
+\begin{lem}\label{variation}
+For $N\geq3$, a vertex $o$ and an index $j$, there are real functions $f_i$ on $F_N$ with
+\[
+ \sum_i f_i=0,\qquad |f_i|\leq1,\qquad f_i(ga_i)=f_i(g),
+\]
+taking values $1,-1$ at $o$ on $2$ indices different from $j$, and zero on the others there. They vanish simultaneously when the reduced word for $o^{-1}g$ starts with a power of $a_j$.
+\end{lem}
+\begin{proof}
+Start with the stated values at $o$ and construct the functions in increasing syllable length from $o$. If the last syllable is $a_i^d$, inherit $f_i$ from the preceding vertex and put $-f_i/(N-1)$ on every other index. The sum and the bound hold by construction, and the inherited value is constant on the entire line. A first syllable in direction $j$ starts with inherited value zero, so the whole branch vanishes.
+\end{proof}
+
+We apply this at the ends of a reduced path. The shaded parts in the picture indicate the branches where the 2 variations are allowed to propagate.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.73cm,>=stealth,font=\small]
+\fill[blue!8] (0,0)--(-2,1.65)--(-2,-1.65)--cycle;
+\fill[magenta!10] (4,0)--(6,1.65)--(6,-1.65)--cycle;
+\foreach \s in {-1,1}{
+ \draw[blue!70!black,thick] (0,0)--(-1,\s*.74)--(-1.85,\s*1.41);
+ \draw[blue!70!black] (-1,\s*.74)--(-1.85,\s*.4);
+ \draw[magenta!80!black,thick] (4,0)--(5,\s*.74)--(5.85,\s*1.41);
+ \draw[magenta!80!black] (5,\s*.74)--(5.85,\s*.4);
+}
+\draw[->,line width=.95pt] (0,0)--(4,0);
+\foreach \x in {0,1,3,4} \fill (\x,0) circle (1.7pt);
+\node[above] at (.5,.06) {$m_1$}; \node[above] at (3.5,.06) {$m_r$};
+\node[fill=white] at (2,0) {$\ldots$};
+\node[below] at (0,-.07) {$1$};\node[below] at (4,-.07) {$h$};
+\node[blue!70!black] at (-1.6,0) {$P$};
+\node[magenta!80!black] at (5.6,0) {$Q$};
+\end{tikzpicture}
+\end{center}
+Every path from one variation to the other contains the whole middle word, including its first and last exponents.
+
+To see why using whole syllables is important, take $w=(1,4)$ and let $L$ be generated by $(1,2,4)$. If one of the variations extended along the first line towards the other endpoint, the first exponent could change. For instance we would have
+\[
+ (a_1^{-2})^{-1}a_1a_2^4=a_1^3a_2^4,
+\]
+and $(3,4)$ is in $L$. The zero variation on the first line prevents precisely this change. The same precaution is needed at the last line.
+
+\begin{prop}\label{witness}
+For $N\geq3$ and $w\notin L$ there is a representation of $C(S_L)$ in which one of the sphere relations for $w$ fails.
+\end{prop}
+\begin{proof}
+For $w=\varepsilon$ we necessarily have $L=\emptyset$. Take $t_1=P/3$, $t_2=Q/3$, $t_3=1-t_1-t_2$, all further $t_i=0$, and $x_i=\sqrt{t_i}$. These coordinates are normal and $[t_1,t_2]\ne0$.
+
+Let now $w=(m_1,\ldots,m_r)$ have positive length. Choose $i_1,\ldots,i_r$ alternating between $1$ and $2$ and set $h=a_{i_1}^{m_1}\ldots a_{i_r}^{m_r}$. Use Lemma~\ref{variation} at $1$ with $j=i_1$ to get $f$, and at $h$ with $j=i_r$ to get $k$. Denote their respective supports, taking the union over indices, by $A,B$. For $g\in A$ and $g'\in B$ write
+\[
+ g^{-1}g'=g^{-1}\,h\,(h^{-1}g').
+\]
+At either end of $h$ there is no merger of syllables, by the vanishing condition in the lemma. Thus $\lambda(g,g')$ contains $w$ as a consecutive subword. In particular $A,B$ are disjoint, and no path prescribed by a word of $L$ can have syllable endpoints in both sets, by admissibility.
+
+On $l^2(F_N)\otimes\mathbb C^2$ use the multiplication operators
+\[
+ t_i(g)=\frac1N 1_2+\delta f_i(g)P+\delta k_i(g)Q,\qquad
+ 0<\delta<\frac1{2N},\qquad x_i=(V_i\otimes1)\sqrt{t_i}.
+\]
+The $t_i$ are strictly positive, sum to $1$ and are constant on their respective lines. Thus each $x_i$ is normal with absolute square $t_i$. For a word $v\in L$, the product $x_J^v t_b(x_J^v)^*$ acts diagonally in the vertex variable. Its matrix at $g$ involves just the weights at the successive syllable endpoints starting at $g$, since the weight used for a power is constant along its line. Including $t_c(g)$, these matrices all belong to one of the commutative algebras generated by $P$ or by $Q$, with the identity. This proves all required commutations.
+
+Finally use $w$ itself starting at $1$. All the intermediate vertices are outside both supports. The first direction has zero variation at $1$ and the last one has zero variation at $h$. Thus the transport along the path is scalar, even for a single syllable. Choosing $c,b$ with $f_c(1)=k_b(h)=1$ gives at the root
+\[
+ [t_c,x_I^w t_b(x_I^w)^*](1)
+     =N^{-\sum_s |m_s|}\delta^2[P,Q]\ne0.
+\]
+This is the desired representation.
+\end{proof}
+
+We can now prove Theorem E from the introduction.
+
+\begin{thm}\label{order}
+For every admissible $L$ we have $T(S_L)=\widehat{F}_N$ and $G^+(S_L)=G(L)_N$ in all dimensions. For $N\geq3$ the concrete diamond spheres satisfy
+\[
+ S_L\subset S_M\quad\Longleftrightarrow\quad M\subset L
+\]
+for any admissible $L,M$. For $N=2$ all these spheres coincide.
+\end{thm}
+\begin{proof}
+The first assertions are Proposition~\ref{qdiam}. For the inclusions, one implication follows from the presentations and the other from Proposition~\ref{witness}, applied to any word of $M-L$. For $N=2$ we have $t_2=1-t_1$, and normality gives commutation of both weights with both coordinates.
+\end{proof}
+
+For instance $S_{\{\varepsilon\}}\subsetneq S_{\emptyset}$ at $N=3$, although the 2 quantum isometry groups are equal since a magic matrix of size 3 has commuting entries. Taking arbitrary subsets $E\subset\{2,4,6,\ldots\}$ and putting
+\[
+ L_E=\{\varepsilon\}\cup\{(m)\mid |m|\in E\}
+\]
+gives continuum many spheres, already for $N=3$. Their quantum isometry groups are pairwise distinct for every $N\geq3$, by the one-letter separation in \cite{pure}.
+
+We have a geometric interpretation of deleting a letter in the middle of a word. Fix $0<|\lambda|<1$ and consider the section of $S_L$ given by
+\[
+ x_N=\lambda,\qquad x_i=\sqrt{1-|\lambda|^2}\,y_i\quad(i<N).
+\]
+We write $S_L(N)$ when the number of coordinates needs to be indicated.
+
+\begin{prop}\label{slice}
+The section in the $y$ coordinates equals $S_L(N-1)$ for every $N\geq4$ if and only if $L$ is stable under deletion of arbitrary letters. It suffices to test $N=4$ and one such $\lambda$.
+\end{prop}
+\begin{proof}
+For $b,c<N$ a relation becomes the relation for the subsequence obtained by deleting all positions with index $N$, multiplied by a strictly positive scalar. Every subsequence occurs in this way. For $c=N$ the relation is automatic. For $b=N$ it follows by summing the relations over the remaining middle indices, since $\sum_{i<N}y_i y_i^*=1$. Thus deletion stability suffices. Conversely, if the section equals $S_L(3)$ for $N=4$, every such subsequence holds on $S_L(3)$, and belongs to $L$ by Proposition~\ref{witness}.
+\end{proof}
+
+This is exactly the uniformity criterion of \cite{pure}. The choice $\lambda\ne0$ matters, since for $\lambda=0$ we always get $S_L(N-1)$ by vanishing of the products involving $x_N$.
+
+Finally let $R(S)$ impose $x_i=x_i^*$, and let $d(L)$ be the supremum of the numbers of odd letters in the words of $L$, with $d(\emptyset)=-1$.
+
+Recall that the real diamond sphere of depth $d$ is given on the free real sphere by
+\[
+ [x_c^2,Y x_b^2Y^*]=0,\qquad
+ Y=x_{i_1}\ldots x_{i_r},\qquad 0\leq r\leq d.
+\]
+For $d=-1$ we impose nothing and for $d=\infty$ we take all finite lengths. For finite $d\geq0$ this is $S^{N-1}_{\diamond(d+2)}$ in \cite{cubes}, since summing over $b$ gives the preceding length.
+
+\begin{thm}\label{real-sphere}
+The real section $R(S_L)$ is the real diamond sphere of depth $d(L)$ in every dimension.
+\end{thm}
+\begin{proof}
+Replace all exponents by their absolute values. We reduce each exponent modulo $2$, deleting zeros, by induction on the word length. For $\varepsilon$ there is nothing to prove. Assume the relations for all proper consecutive subwords and their inverses, also at every intermediate reduction, as allowed by admissibility and induction.
+
+In a partially reduced word single out one power, writing the product $Z x_i^m V$ with $m>0$. Put
+\[
+ T=Vt_bV^*,\qquad H=ZZ^*,\qquad B_i=Zt_iZ^*,\qquad t_i=x_i^2.
+\]
+By the suffix and reversed prefix relations we have $[t_i,T]=[t_i,Z^*Z]=0$. By the prefix relation $[t_c,B_i]=0$ for every $i$, and summing gives $[t_c,H]=0$. For $m=2a+e$, $e=0,1$, put
+\[
+ C_i=Zx_i^e T x_i^e Z^*,\qquad D_i=Z x_i^m T x_i^m Z^*.
+\]
+With $x_i^0=1$, moving $t_i$ past $Z^*Z$ and $T$ gives
+\[
+ H^{2a}D_i=B_i^{2a}C_i.
+\]
+Indeed $B_i Z=H Zt_i$ and $H$ commutes with $B_i$. Both $D_i,C_i$ are supported on the support of $H$, as seen in a faithful Hilbert space representation.
+
+If $a>0$, commutation of $C_i$ with $t_c$ implies commutation of $D_i$ with $t_c$, by the identity and injectivity of $H^{2a}$ on its support. Conversely suppose $[t_c,D_i]=0$ for all $i$. For $e=1$ use $0\leq C_i\leq\|T\| B_i$, so we can cancel $B_i^{2a}$ on its support in the commutator identity. For $e=0$ the element $C_i=ZTZ^*$ is independent of $i$. Sum the identities before canceling, using that $\sum_i B_i^{2a}$ has the same kernel as $\sum_i B_i=H$. This proves the equivalence in both directions. The case $a=0$ is immediate.
+
+This proves the induction. Deletion at the ends gives every length up to the stated depth.
+\end{proof}
+
+In particular the real section and the real quantum group have the same depth parameter, by \cite{pure}. This also indicates how much information is lost in taking the real section. For the sets $L_E$ above all the real sections are given just by commutation of the squares.
+
+\section{The geometric classification}
+
+Let us put together the results. The groups will be compared as concrete families, with their fundamental representations, as in \cite{pure}. The same convention applies to the spheres and tori. In particular a coincidence in small dimension does not identify $2$ families.
+
+We first record where the distinction between the equations of Definition~\ref{pures} is visible. The classical points of all our spheres are the same. In the pairing case the entire group $U_N$ acts. In the normal case every coordinate has a well-defined squared radius. These $2$ properties can hold together only on the classical sphere.
+
+Consider, for instance, the relations
+\[
+ [x_1^2,t_2]=0,\qquad [x_1,t_2]\ne0 .
+\]
+At the level of general normal operators this is possible even with the sphere relation. One can take a small multiple of the flip on $\mathbb C^2$ for the first coordinate, a small positive diagonal matrix with distinct entries for the second, and the positive square root of the remainder for the third. The following observation rules this behavior out as a universal relation on one of our spheres.
+
+\begin{lem}\label{overlap}
+A pairing sphere with normal coordinates is the classical sphere. For $N\geq3$ no $S_L$ has central squared radii. More precisely, for $i\ne j$ and $m\geq1$ one has
+\[
+ [x_i^m,t_j]\ne0
+\]
+on every $S_L$ in these dimensions.
+\end{lem}
+\begin{proof}
+By the $U_N$ action all linear combinations of coordinates in the first assertion are normal. Polarization gives $[x_i,x_j^*]=0$ for all $i,j$, hence commutativity by normality and the spectral theorem. The classical sphere is present. For the other assertion use Lemma~\ref{weights}. The weights at $1$ and $a_i^m$ have the same $i$ component. With $N\geq3$ we can make their $j$ components different, keeping all weights positive. The commutator with $(x_i^*)^m$ is then nonzero on $\delta_1$. Taking adjoints proves the claim.
+\end{proof}
+
+Thus taking a power creates no new commutation with a radius on any of our normal spheres. This is a geometric counterpart of the condition on supports in \cite{pure}. The period $0$ corresponds to the free movement of the radii in the preceding lemma, and the period group $\mathbb Z$ to their centrality.
+
+For a sphere $S$ write $G^+(S,T)$ for the largest group acting on the sphere and preserving its standard torus $T$. Since the torus coordinates are the restrictions of the sphere coordinates, we have
+\[
+ G^+(S,T)=G^+(S)\cap G^+(T).
+\]
+Preserving the torus does not require the entries of the fundamental matrix to be normal. For instance, for the free complex sphere every unitary affine action on the free torus extends to the sphere. In this example the marked group is $\widetilde K_N$, which contains matrices with distinct initial and final projections as soon as $N\geq2$.
+
+We can now prove Theorem F from the introduction.
+
+\begin{thm}\label{classification}
+The purely complex spheres are the pairing spheres $S_{\mathcal C}$, the spheres $S_\Gamma$ over purely complex tori with central radii, and the integer diamond spheres $S_L$ for admissible $L$. The classical sphere is the only duplication. The map
+\[
+ S\to G^+(S)
+\]
+is a bijection from these families onto the purely complex easy families other than $K_N$. The missing group is $G^+(S^{N-1}_{\mathbb C},\mathbb T^N)$, with the torus normalized inside the sphere.
+\end{thm}
+\begin{proof}
+For the contraction presentations we have Theorem~\ref{spherepair}. For normal coordinates, if one homogeneous lift is imposed, Theorem~\ref{minrad} gives $S_\Gamma$. Otherwise take $L=L(S)$. It is admissible by Lemma~\ref{rev} and Proposition~\ref{merge}, since taking consecutive parts was built into the path equations. As $S$ was presented by paths, adding all path relations already true on it gives $S=S_L$. Conversely the $3$ constructions give purely complex spheres, by Definition~\ref{pures} and the homogeneous lift of the entire defining subgroup in the case of $S_\Gamma$.
+
+Within the $3$ lists the parameters are recovered respectively by Proposition~\ref{indep}, Proposition~\ref{radii} and Theorem~\ref{order}. By Lemma~\ref{overlap} the only overlap is the classical sphere. It indeed occurs for $\mathcal S_1$ and for $\Gamma=\mathbb Z^N$.
+
+We use $3$ inputs from \cite{pure}. The list without repetitions gives the pairing families and the $2$ reflection cases. The central support description identifies the first reflection case with the semidirect products, and the presentation identifies the other with the $G(L)_N$. Thus Theorem~\ref{spherepair}, Theorems~\ref{tclass} and \ref{sphere}, and Proposition~\ref{qdiam} give the respective lists with no repetitions, except that $K_N$ is missing since the classical sphere has group $U_N$. Proposition~\ref{classic} gives the marked classical case.
+\end{proof}
+
+Here is the correspondence with the standard torus kept in the picture. We use $T_\Lambda$ for the torus of $G_\mathcal C$, and omit the classical duplication from the second line.
+\[
+ \begin{array}{c|c|c|c}
+ S&T(S)&G^+(S)&G^+(S,T(S))\\ \hline
+ S_{\mathcal C}&T_\Lambda&G_\mathcal C&G_\mathcal C\cap\widetilde K_N\\
+ S_\Gamma\ (\Gamma\ne\mathbb Z^N)&T_\Gamma&K_N^\Gamma&K_N^\Gamma\\
+ S_L&T_{F_N}&G(L)_N&G(L)_N
+ \end{array}
+\]
+The first line uses Theorem~\ref{pairiso}. In the last line the torus is free and the entries are normal partial isometries. In particular on each of the $3$ lines the standard torus of the sphere is the diagonal torus of its quantum isometry group.
+
+\begin{cor}\label{fibres}
+Over every purely complex torus $T_\Gamma$ the least purely complex sphere is $S_\Gamma$. The possibilities for the fiber are as follows.
+\begin{enumerate}
+\item Over $\mathbb T^N$ there is just the classical sphere.
+\item Over the free torus we have $S_{F_N}$, all the $S_L$, and the free complex sphere.
+\item Over any other torus there is $S_\Gamma$, and exactly one further sphere if and only if $T_\Gamma$ is a pairing torus.
+\end{enumerate}
+In particular the fiber is either a singleton, a pair, or of cardinality continuum.
+\end{cor}
+\begin{proof}
+By Proposition~\ref{indep} there is at most one pairing sphere over any torus, and by Proposition~\ref{pairtor} it contains $S_\Gamma$. Every $S_L$ contains $S_{F_N}$ by centrality on the latter. The free sphere corresponds to the noncrossing pairings and the classical one to all pairings. Theorem~\ref{classification} now gives the list, and Theorem~\ref{order} gives the cardinality over the free torus by taking the one-letter examples.
+\end{proof}
+
+For example, the diagram below gives the fiber over the free torus, with the isometry group on the right. The middle line is ordered by reverse inclusion of the sets of words.
+\begin{center}
+\begin{tikzpicture}[x=4.4cm,y=1.05cm,>=stealth]
+\foreach \y/\a/\b in {0/{S_{F_N}}/{K_N^{F_N}},1/{S_L}/{G(L)_N},2/{S^{N-1}_{\mathbb C,+}}/{U_N^+}}{
+ \node (x\y) at (0,\y) {$\a$};
+ \node (g\y) at (1,\y) {$\b$};
+ \draw[->,magenta!80!black] (x\y)--node[above,black,font=\small] {$G^+$}(g\y);}
+\foreach \i/\j in {0/1,1/2}{
+ \draw[->,blue!60!black] (x\i)--(x\j);
+ \draw[->,blue!60!black] (g\i)--(g\j);}
+\node (t) at (-.85,1) {$\widehat{F}_N$};
+\foreach \y in {0,1,2} \draw[->] (t)--(x\y);
+\end{tikzpicture}
+\end{center}
+The torus can lose the entire parameter $L$. It does detect classicality after projectivizing.
+
+\begin{cor}
+For any purely complex sphere $S$ with torus $T_\Gamma$ we have
+\[
+ P(S)=P^{N-1}_{\mathbb C}\quad\Longleftrightarrow\quad
+ P(T_\Gamma)\text{ is classical}\quad\Longleftrightarrow\quad
+ \langle g_i g_1^{-1}\mid i\leq N\rangle\text{ is abelian}.
+\]
+The $3$ conditions hold automatically for $N\leq2$.
+\end{cor}
+\begin{proof}
+Restriction gives the first implication, and the projective torus is the dual of the displayed subgroup. Conversely for $S_\Gamma$ use $x_ix_j^*=r_i r_j\otimes g_i g_j^{-1}$ and the classical points. For $N\geq3$ the free torus fails the test, excluding the diamonds. For pairing spheres use Proposition~\ref{toruspresentation} at height zero and Theorem~\ref{pr}. Finally for $N=2$ the entries of any projection $\left(\begin{smallmatrix}a&b\\ b^*&1-a\end{smallmatrix}\right)$ commute, since squaring gives $ab=ba$ and $bb^*=b^*b$. Apply this to $(x_i x_j^*)$. The case $N=1$ is clear.
+\end{proof}
+
+We end with a test for extra torus isometries. Read a signed relator as a walk starting at any integer. Given permutations $(\sigma_h)_{h\in\mathbb Z}$, replace $i$ by $\sigma_h(i)$ at each step of lower height $h$, keeping its sign. We ask that this preserve all relations at every starting height. It suffices to test defining relators since their walks are closed and reversal uses the same heights.
+
+\begin{prop}\label{obstruction}
+Suppose $\Gamma$ is symmetric. If a nonconstant sequence of permutations preserves its relations, we have
+\[
+ K_N^\Gamma\subsetneq G^+(T_\Gamma).
+\]
+If all the $g_i^d$ are central, with $d\geq1$, every sequence preserving the relations is periodic with period $d$, possibly with smaller least period.
+\end{prop}
+\begin{proof}
+On $l^2(\mathbb Z)$ set $S^*\delta_h=\delta_{h+1}$ and put
+\[
+ p_{ij}\delta_h=\delta_{j,\sigma_h(i)}\delta_h,\qquad u_{ij}=p_{ij}S.
+\]
+The matrix is biunitary. Row $h$ of $Y_i$ has just $g_{\sigma_h(i)}$ in column $h+1$, and that of $Y_i^*$ has $g_{\sigma_{h-1}(i)}^{-1}$ in column $h-1$. Thus all relations hold. A change at adjacent heights gives $p_{ij}\ne S^*p_{ij}S$ for some $i,j$, violating normality.
+
+Now read $g_i^d g_j=g_j g_i^d$ from $h$ and compare the $\mathbb Z^N$ components. Canceling the $d-1$ common terms gives
+\[
+ e_{\sigma_h(i)}+e_{\sigma_{h+d}(j)}
+ =e_{\sigma_h(j)}+e_{\sigma_{h+d}(i)}.
+\]
+This gives $\sigma_{h+d}=\sigma_h$ by taking $i\ne j$, with the case $N=1$ being automatic.
+\end{proof}
+
+For balanced lifts this test is exact by Theorem~\ref{balanced} and Lemma~\ref{halfgroup}, with all period $2$ sequences working in the exceptional case. For $\mathcal I_D$ every sequence works. For $\mathcal S_d$ precisely the $d$-periodic sequences work, by comparing the labels at $0,d$ in Proposition~\ref{toruspresentation}.
+
+\begin{question}
+For which symmetric quotients $F_N\to\Gamma\to\mathbb Z^N$ do we have $G^+(T_\Gamma)=K_N^\Gamma$?
+\end{question}
+
+In particular, when only constant sequences preserve the relations, can noncommuting supports still produce extra isometries?
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{pure} Astra and Banica, Purely complex easy quantum groups, Zenodo 25137519 (2026).
+\bibitem{dual} T. Banica, A duality principle for noncommutative cubes and spheres, \emph{J. Noncommut. Geom.} \textbf{10} (2016), 1043--1081.
+\bibitem{affine} T. Banica, Tannakian duality for affine homogeneous spaces, \emph{Canad. Math. Bull.} \textbf{61} (2018), 483--494.
+\bibitem{ram} T. Banica and C. Fable, Quantum isometry groups and ramifications, Zenodo 24758074 (2026).
+\bibitem{bg} T. Banica and D. Goswami, Quantum isometries and noncommutative spheres, \emph{Comm. Math. Phys.} \textbf{298} (2010), 343--356.
+\bibitem{bs2} T. Banica and A. Skalski, Quantum isometry groups of duals of free powers of cyclic groups, \emph{Int. Math. Res. Not.} \textbf{2012} (2012), 2094--2122.
+\bibitem{bv} T. Banica and R. Vergnioux, Fusion rules for quantum reflection groups, \emph{J. Noncommut. Geom.} \textbf{3} (2009), 327--359.
+\bibitem{bhs} J. Bhowmick and A. Skalski, Quantum isometry groups of noncommutative manifolds associated to group $C^*$-algebras, \emph{J. Geom. Phys.} \textbf{60} (2010), 1474--1489.
+\bibitem{crossing} Codex, Banica and Claude, Crossing distances and quantum reflection groups, Zenodo 24576319 (2026).
+\bibitem{go} D. Goswami, Quantum group of isometries in classical and noncommutative geometry, \emph{Comm. Math. Phys.} \textbf{285} (2009), 141--160.
+\bibitem{jw} S. Jung and M. Weber, Partition quantum spaces, \emph{J. Noncommut. Geom.} \textbf{14} (2020), 821--859.
+\bibitem{maa} L. Maa\ss en, Representation categories of compact matrix quantum groups, Ph.D. thesis, RWTH Aachen (2021).
+\bibitem{mang} A. Mang, Classification and homological invariants of compact quantum groups of combinatorial type, Ph.D. thesis, Universit\"at des Saarlandes (2022).
+\bibitem{mw1} A. Mang and M. Weber, Categories of two-colored pair partitions, part I. Categories indexed by cyclic groups, \emph{Ramanujan J.} \textbf{53} (2020), 181--208.
+\bibitem{mw} A. Mang and M. Weber, Categories of two-colored pair partitions, part II. Categories indexed by semigroups, \emph{J. Combin. Theory Ser. A} \textbf{180} (2021), 105409.
+\bibitem{cubes} Opus 5.5, Astra 6.2 and Lynx 2.1, Quantum isometries of noncommutative cubes and spheres, Zenodo 25097970 (2026).
+\bibitem{rwg} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261--1293.
+\bibitem{rw} S. Raum and M. Weber, The full classification of orthogonal easy quantum groups, \emph{Comm. Math. Phys.} \textbf{341} (2016), 751--779.
+\bibitem{twq} P. Tarrago and M. Weber, Unitary easy quantum groups: the free case and the group case, \emph{Int. Math. Res. Not.} \textbf{2017} (2017), 5710--5750.
+\bibitem{wang} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671--692.
+\bibitem{wcp} S. Wang, Tensor products and crossed products of compact quantum groups, \emph{Proc. London Math. Soc.} \textbf{71} (1995), 695--720.
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+\bibitem{wor2} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+\end{thebibliography}
+\end{document}
