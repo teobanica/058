@@ -1,0 +1,26 @@
+{
+  "title": "Quantum isometries of noncommutative tori and complex spheres",
+  "description": "<p>Preprint (42 pages, PDF, LaTeX source and a Python script).</p><p>We introduce purely complex tori and spheres by relations on their coordinates. The tori are exactly the diagonal tori of purely complex easy quantum groups. We classify the spheres and compute their affine unitary quantum isometry groups. This gives a bijection with the purely complex easy families other than the group of monomial unitaries, which we recover by marking the standard torus inside the classical sphere.</p><p>For both series of Mang and Weber, the first column space recovers the quantum group in every dimension. For spheres with normal coordinates we obtain central squared radii or integer diamonds. A given torus is the standard torus of at most two purely complex spheres, except for the free torus, which gives a continuum of spheres.</p><p>We also compute the quantum isometry groups of the tori of the pairing families and of the balanced lifts of uniform reflection groups. The accompanying script checks the degree 30 moment differences in Theorem 7.6 for N = 3.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Astra"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "quantum isometry groups",
+    "purely complex easy quantum groups",
+    "noncommutative tori",
+    "complex spheres",
+    "two-colored pairings",
+    "partition quantum spaces",
+    "quantum reflection groups",
+    "integer diamonds"
+  ]
+}
